@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { api, unwrap } from "@/lib/api/client";
 import { Icon } from "@/components/ui/Icon";
+import { useDismiss } from "@/lib/ui/useDismiss";
 import { CategoryTile } from "./CategoryIcon";
 
 // UI-GLB-02: category menu in the desktop header. It loads the tree the first
@@ -13,6 +14,7 @@ import { CategoryTile } from "./CategoryIcon";
 export function CategoryMenu() {
   const t = useTranslations();
   const menu = useRef<HTMLDetailsElement>(null);
+  useDismiss(menu);
   const [open, setOpen] = useState(false);
   const tree = useQuery({
     queryKey: ["categories"],

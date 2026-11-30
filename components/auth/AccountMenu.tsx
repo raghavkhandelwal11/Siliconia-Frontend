@@ -8,6 +8,7 @@ import { useRef, useState } from "react";
 import { api, unwrap, type Role } from "@/lib/api/client";
 import { effectiveRole, homeFor, sessionKey, useSession, useSignOut } from "@/lib/auth/session";
 import { Icon } from "@/components/ui/Icon";
+import { useDismiss } from "@/lib/ui/useDismiss";
 
 const ROLES: Role[] = ["ADMIN", "BUYER", "SELLER", "PROMOTER", "CREATOR"];
 
@@ -20,6 +21,7 @@ export function AccountMenu() {
   const router = useRouter();
   const qc = useQueryClient();
   const menu = useRef<HTMLDetailsElement>(null);
+  useDismiss(menu);
   const [switching, setSwitching] = useState(false);
 
   const data = session.data;
