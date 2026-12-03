@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { Highlights } from "@/components/home/Highlights";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { SellBand } from "@/components/home/SellBand";
+import { SourceCode } from "@/components/home/SourceCode";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { ProductRail } from "@/components/listing/ProductRail";
 import { HomeRails } from "@/components/m4/CardRail";
@@ -37,6 +38,7 @@ export default async function HomePage() {
       <ProductRail eyebrow={t("newEyebrow")} title={t("new")} items={fresh} href="/search?sort=newest" />
       <SellBand />
       <TrustStrip />
+      <SourceCode />
     </div>
   );
 }
