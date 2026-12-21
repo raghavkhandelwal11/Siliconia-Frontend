@@ -282,7 +282,8 @@
     "signOutDevice": "Sign out",
     "errors": {
       "save": "Could not save. Try again.",
-      "revoke": "Could not sign out that device."
+      "revoke": "Could not sign out that device.",
+      "download": "We could not prepare your data. Try again in a moment."
     },
     "shortcuts": "Shortcuts",
     "links": {
@@ -294,7 +295,12 @@
       "notifications": "Notifications",
       "electrons": "Electrons",
       "membership": "Electra Membership"
-    }
+    },
+    "changePhone": "Change",
+    "yourData": "Your data",
+    "yourDataText": "Download a copy of everything Siliconics stores about this account: profile, addresses, orders, payments, reviews, notifications and more. PAN and bank details are masked.",
+    "download": "Download my data",
+    "downloading": "Preparing…"
   },
   "categories": {
     "title": "All categories",

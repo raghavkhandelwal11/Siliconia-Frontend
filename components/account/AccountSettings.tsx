@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { api, ApiError, unwrap, type Account } from "@/lib/api/client";
 import { formatPhone, sessionKey, type Session } from "@/lib/auth/session";
+import { downloadMyData } from "@/lib/privacy";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { Alert, Button, buttonClass, Card, Field } from "@/components/ui/Form";
 
@@ -17,6 +18,7 @@ export function AccountSettings({ account }: { account: Account }) {
   const qc = useQueryClient();
   const [name, setName] = useState(account.name);
   const [email, setEmail] = useState(account.email ?? "");
+  const exportData = useMutation({ mutationFn: downloadMyData });
 
   const save = useMutation({
     mutationFn: async () => unwrap(await api.PATCH("/me", { body: { name, email: email || null } })),
@@ -62,7 +64,12 @@ export function AccountSettings({ account }: { account: Account }) {
           <dd className="flex flex-wrap items-center gap-2">
             {account.phone ? formatPhone(account.phone) : t("phoneMissing")}
             {account.phoneVerified ? (
-              <StatusChip tone="success">{t("phoneVerified")}</StatusChip>
+              <>
+                <StatusChip tone="success">{t("phoneVerified")}</StatusChip>
+                <Link href="/auth/verify-phone?next=/account" className="text-sm font-semibold text-accent underline">
+                  {t("changePhone")}
+                </Link>
+              </>
             ) : (
               <Link href="/auth/verify-phone?next=/account" className="font-semibold text-accent underline">
                 {t("addPhone")}
@@ -126,6 +133,18 @@ export function AccountSettings({ account }: { account: Account }) {
             </li>
           ))}
         </ul>
+      </Card>
+      <Card>
+        <h2 className="text-lg font-semibold">{t("yourData")}</h2>
+        <p className="mt-2 text-sm text-muted">{t("yourDataText")}</p>
+        {exportData.isError && (
+          <div className="mt-3">
+            <Alert>{exportData.error instanceof ApiError ? exportData.error.message : t("errors.download")}</Alert>
+          </div>
+        )}
+        <Button className="mt-4" variant="secondary" disabled={exportData.isPending} onClick={() => exportData.mutate()}>
+          {exportData.isPending ? t("downloading") : t("download")}
+        </Button>
       </Card>
     </div>
   );
