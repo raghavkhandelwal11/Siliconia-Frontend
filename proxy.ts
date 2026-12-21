@@ -51,7 +51,16 @@ function forwardToBackend(request: NextRequest): NextResponse {
     headers.set(CLIENT_IP_HEADER, ip);
     headers.set(PROXY_KEY_HEADER, key);
   }
-  return NextResponse.next({ request: { headers } });
+  const res = NextResponse.next({ request: { headers } });
+  // TEMPORARY diagnostic (never merged): which inputs exist on Netlify. Flags only, no values.
+  const h = request.headers;
+  res.headers.set("x-diag-has-key", key ? `yes-${key.length >= 32 ? "long" : "short"}` : "no");
+  res.headers.set("x-diag-nf-ip", h.get("x-nf-client-connection-ip") ? "yes" : "no");
+  res.headers.set("x-diag-xff-count", String((h.get("x-forwarded-for") ?? "").split(",").filter(Boolean).length));
+  res.headers.set("x-diag-x-real-ip", h.get("x-real-ip") ? "yes" : "no");
+  res.headers.set("x-diag-nf-geo", h.get("x-nf-geo") ? "yes" : "no");
+  res.headers.set("x-diag-header-names", [...h.keys()].filter((k) => k.startsWith("x-")).sort().join(","));
+  return res;
 }
 
 export function proxy(request: NextRequest) {
