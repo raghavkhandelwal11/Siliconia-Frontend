@@ -163,7 +163,13 @@ export function SignInForm({ testMode = false }: { testMode?: boolean }) {
           {testMode && (
             <Alert tone="info">
               {t("signIn.testInboxHint")}{" "}
-              <a href="/test-inbox" target="_blank" rel="noreferrer" className="font-semibold underline">
+              {/* The inbox shows one number's messages only (T7.5), so open it on this one. */}
+              <a
+                href={`/test-inbox?to=${phone.replace(/\D/g, "").slice(-10)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold underline"
+              >
                 {t("signIn.openTestInbox")}
               </a>
             </Alert>
