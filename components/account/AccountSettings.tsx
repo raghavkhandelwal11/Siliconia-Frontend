@@ -145,6 +145,11 @@ export function AccountSettings({ account }: { account: Account }) {
         <Button className="mt-4" variant="secondary" disabled={exportData.isPending} onClick={() => exportData.mutate()}>
           {exportData.isPending ? t("downloading") : t("download")}
         </Button>
+        <p className="mt-4 text-sm">
+          <Link href="/account/privacy" className="font-semibold text-accent underline">
+            {t("privacyLink")}
+          </Link>
+        </p>
       </Card>
     </div>
   );
