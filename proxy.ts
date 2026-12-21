@@ -57,14 +57,6 @@ function forwardToBackend(request: NextRequest): NextResponse {
     headers.set(CLIENT_IP_HEADER, ip);
     headers.set(PROXY_KEY_HEADER, key);
   }
-  // Rewrite here rather than leave it to next.config's rewrites: on Netlify,
-  // headers added by the proxy do not reach a next.config rewrite to another
-  // host, but they do reach a rewrite made here.
-  const backend = process.env.BACKEND_URL;
-  if (backend) {
-    const target = new URL(request.nextUrl.pathname + request.nextUrl.search, backend);
-    return NextResponse.rewrite(target, { request: { headers } });
-  }
   return NextResponse.next({ request: { headers } });
 }
 
