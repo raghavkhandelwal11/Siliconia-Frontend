@@ -68,7 +68,19 @@ function forwardToBackend(request: NextRequest): NextResponse {
   return NextResponse.next({ request: { headers } });
 }
 
-export function proxy(request: NextRequest) {
+async function sha8(v: string): Promise<string> {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 8);
+}
+
+export async function proxy(request: NextRequest) {
+  // TEMPORARY diagnostic (never merged): fingerprints only.
+  if (request.nextUrl.pathname === "/api/v1/diag-fp") {
+    const r = new NextResponse("ok");
+    r.headers.set("x-diag-key-sha8", await sha8(process.env.INTERNAL_API_KEY ?? ""));
+    r.headers.set("x-diag-ip-sha8", await sha8(visitorIP(request.headers) ?? ""));
+    return r;
+  }
   const path = request.nextUrl.pathname;
   if (path.startsWith("/api/") || path === "/test-inbox" || path.startsWith("/test-inbox/")) {
     return forwardToBackend(request);
