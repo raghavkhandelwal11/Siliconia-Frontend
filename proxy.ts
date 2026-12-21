@@ -34,10 +34,16 @@ export function contentSecurityPolicy(nonce: string, dev: boolean): string {
 
 /** The visitor's address as the hosting edge saw it, or undefined. */
 export function visitorIP(headers: Headers): string | undefined {
-  // Netlify sets this from the TCP connection; a visitor cannot forge it.
-  // Elsewhere (the Docker image behind Caddy) /api does not pass through here.
-  const ip = headers.get("x-nf-client-connection-ip")?.trim();
-  return ip || undefined;
+  const direct = headers.get("x-nf-client-connection-ip")?.trim();
+  if (direct) return direct;
+  // On Netlify the proxy does not get that header, but Netlify appends the
+  // connecting address to X-Forwarded-For, so the right-most entry is real;
+  // anything to its left was sent by the visitor and is ignored. Netlify
+  // marks its requests with x-nf-request-id. Elsewhere (the Docker image
+  // behind Caddy) /api does not pass through here, so nothing is trusted.
+  if (!headers.get("x-nf-request-id")) return undefined;
+  const last = headers.get("x-forwarded-for")?.split(",").pop()?.trim();
+  return last || undefined;
 }
 
 function forwardToBackend(request: NextRequest): NextResponse {
