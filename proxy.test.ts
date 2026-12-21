@@ -53,6 +53,13 @@ describe("proxy", () => {
     expect(forwarded(res, "x-siliconics-client-ip")).toBe("49.36.1.2");
   });
 
+  it("sends /api and /test-inbox to the backend itself, keeping the query", () => {
+    vi.stubEnv("BACKEND_URL", "https://backend.test");
+    const res = proxy(new NextRequest("https://shop.test/test-inbox/api/messages?to=9812345678"));
+    expect(res.headers.get("x-middleware-rewrite")).toBe("https://backend.test/test-inbox/api/messages?to=9812345678");
+    expect(proxy(new NextRequest("https://shop.test/")).headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
   it("trusts no X-Forwarded-For outside Netlify", () => {
     vi.stubEnv("INTERNAL_API_KEY", "k".repeat(48));
     const res = proxy(new NextRequest("https://shop.test/api/v1/cart", { headers: { "x-forwarded-for": "6.6.6.6" } }));
