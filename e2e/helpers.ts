@@ -15,22 +15,29 @@ export function newPhone(): string {
 type Message = { id: string; to: string; body: string };
 
 // E2E_INBOX_URL reads codes straight from the backend when the site under test
-// only forwards the inbox page (Netlify, or the lite server's web app).
-async function inbox(request: APIRequestContext): Promise<Message[]> {
+// only forwards the inbox page (Netlify, or the lite server's web app). The
+// inbox answers for one full number at a time (T7.5).
+async function inbox(request: APIRequestContext, phone: string): Promise<Message[]> {
   const base = process.env.E2E_INBOX_URL ?? "";
-  const res = await request.get(`${base}/test-inbox/api/messages`, { headers: { Authorization: inboxAuth() } });
-  return ((await res.json()) as { messages: Message[] }).messages;
+  for (;;) {
+    const res = await request.get(`${base}/test-inbox/api/messages?to=${encodeURIComponent(phone)}`, {
+      headers: { Authorization: inboxAuth() },
+    });
+    if (res.status() !== 429) return ((await res.json()) as { messages: Message[] }).messages;
+    // 60 lookups a minute per address: wait it out rather than fail the run.
+    await new Promise((r) => setTimeout(r, 1000 * Number(res.headers()["retry-after"] ?? 5)));
+  }
 }
 
-/** IDs of the messages already in the test inbox, taken before asking for a code. */
-export async function seenMessages(request: APIRequestContext): Promise<Set<string>> {
-  return new Set((await inbox(request)).map((m) => m.id));
+/** IDs of the messages already in a number's test inbox, taken before asking for a code. */
+export async function seenMessages(request: APIRequestContext, phone: string): Promise<Set<string>> {
+  return new Set((await inbox(request, phone)).map((m) => m.id));
 }
 
 /** The 6-digit code from the first new inbox message for a phone (compared by ID, not clock). */
 export async function codeFor(request: APIRequestContext, phone: string, seen: Set<string>): Promise<string> {
   for (let i = 0; i < 40; i++) {
-    const m = (await inbox(request)).find((x) => !seen.has(x.id) && x.to.endsWith(phone) && /\b\d{6}\b/.test(x.body));
+    const m = (await inbox(request, phone)).find((x) => !seen.has(x.id) && /\b\d{6}\b/.test(x.body));
     if (m) return m.body.match(/\b(\d{6})\b/)![1];
     await new Promise((r) => setTimeout(r, 500));
   }
@@ -41,7 +48,7 @@ export async function codeFor(request: APIRequestContext, phone: string, seen: S
 export async function signIn(page: Page, phone: string, role: Role) {
   await page.goto(role === "ADMIN" ? "/auth/sign-in?role=ADMIN" : "/auth/sign-in");
   if (role !== "ADMIN") await page.locator("label", { has: page.locator(`input[value="${role}"]`) }).click();
-  const seen = await seenMessages(page.request);
+  const seen = await seenMessages(page.request, phone);
   await page.getByLabel("Mobile number").fill(phone);
   await page.getByRole("button", { name: "Send code" }).click();
   await page.getByLabel("6-digit code").fill(await codeFor(page.request, phone, seen));

@@ -195,7 +195,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Create the admin's authenticator secret (only before it is confirmed) */
+        /**
+         * Create the admin's authenticator secret (only before it is confirmed)
+         * @description Needs the one-time setup code printed on the server by `admin create` or `admin setup-code` (403 TOTP_SETUP_CODE_INVALID otherwise).
+         */
         post: operations["setupTotp"];
         delete?: never;
         options?: never;
@@ -4210,7 +4213,14 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example K7M2Q-9XRTA */
+                    setupCode: string;
+                };
+            };
+        };
         responses: {
             /** @description Secret to add to an authenticator app */
             200: {

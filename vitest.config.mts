@@ -10,5 +10,11 @@ export default defineConfig({
     setupFiles: ["./test/setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules", ".next"],
+    coverage: {
+      provider: "v8",
+      include: ["app/**", "components/**", "lib/**", "proxy.ts"],
+      exclude: ["**/*.test.{ts,tsx}", "lib/api/schema.d.ts"],
+      reporter: ["text-summary", "json-summary", "html"],
+    },
   },
 });

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { AppShell } from "@/components/shell/AppShell";
 import { themeScript } from "@/components/shell/ThemeToggle";
 import { Providers } from "./providers";
@@ -29,11 +30,13 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
+  // Set by proxy.ts: lets the theme script run under the strict script policy.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* Applies a saved light/dark choice before paint, so there is no flash. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} flex flex-col antialiased`}>
         <NextIntlClientProvider>

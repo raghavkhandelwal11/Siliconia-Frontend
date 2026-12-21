@@ -9,7 +9,9 @@ import { safeNext, sessionKey } from "@/lib/auth/session";
 import { Alert, Button, Card, Field } from "@/components/ui/Form";
 
 // UI-AUTH-04: admins pass an authenticator (TOTP) code after the SMS code
-// (FR-AUTH-06). The first time, they add the setup key to their app.
+// (FR-AUTH-06). The first time, they add the setup key to their app. Setting
+// up needs the one-time setup code the server operator printed with
+// `admin create` or `admin setup-code` (T7.4): an SMS code alone is not enough.
 export function MfaForm() {
   const t = useTranslations("auth.mfa");
   const te = useTranslations("auth.errors");
@@ -17,6 +19,7 @@ export function MfaForm() {
   const next = safeNext(useSearchParams().get("next"), "/admin");
   const qc = useQueryClient();
   const [setup, setSetup] = useState<{ secret: string; otpauthUri: string } | null>(null);
+  const [setupCode, setSetupCode] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,11 +37,12 @@ export function MfaForm() {
   }, [signedOut, next, router]);
   if (signedOut) return null;
 
-  async function startSetup() {
+  async function startSetup(e: React.FormEvent) {
+    e.preventDefault();
     setError(null);
     setBusy(true);
     try {
-      setSetup(unwrap(await api.POST("/auth/totp/setup")));
+      setSetup(unwrap(await api.POST("/auth/totp/setup", { body: { setupCode: setupCode.trim() } })));
     } catch (err) {
       setError(message(err));
     } finally {
@@ -72,12 +76,22 @@ export function MfaForm() {
       )}
       {status.isPending && <p className="mt-4 text-muted">{t("loading")}</p>}
       {needsSetup && (
-        <div className="mt-4 space-y-4">
+        <form onSubmit={startSetup} className="mt-4 space-y-4" noValidate>
           <p className="text-muted">{t("setupIntro")}</p>
-          <Button onClick={startSetup} disabled={busy}>
+          <Field
+            label={t("setupCodeLabel")}
+            hint={t("setupCodeHint")}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            maxLength={20}
+            value={setupCode}
+            onChange={(e) => setSetupCode(e.target.value.toUpperCase())}
+          />
+          <Button type="submit" disabled={busy || setupCode.replace(/[\s-]/g, "").length < 10}>
             {t("setup")}
           </Button>
-        </div>
+        </form>
       )}
       {setup && (
         <div className="mt-4 space-y-3">

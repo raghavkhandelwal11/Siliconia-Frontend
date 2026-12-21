@@ -214,6 +214,8 @@
       "title": "Admin verification",
       "loading": "Checking your authenticator…",
       "setupIntro": "Admin accounts need an authenticator app (such as Google Authenticator, Microsoft Authenticator or Aegis) in addition to the SMS code.",
+      "setupCodeLabel": "Setup code",
+      "setupCodeHint": "The one-time code (like K7Q2M-9XWRT) from the person who runs the server. It expires after 48 hours.",
       "setup": "Set up the authenticator",
       "setupKeyIntro": "Add Siliconics to your authenticator app with this setup key. This key is shown once.",
       "keyLabel": "Setup key",
