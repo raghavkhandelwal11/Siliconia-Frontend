@@ -22,7 +22,11 @@ describe("AccountSettings, your data (T8.6)", () => {
   it("downloads everything stored about the account as a file", async () => {
     const calls = stubApi([
       { method: "GET", path: "/me/sessions", body: { items: [] } },
-      { method: "GET", path: "/me/export", body: { exportedAt: "2026-12-21T00:00:00Z", about: "", data: {}, maskedIdentifiers: {} } },
+      {
+        method: "GET",
+        path: "/me/export",
+        body: { exportedAt: "2026-12-21T00:00:00Z", about: "", data: {}, maskedIdentifiers: {} },
+      },
     ]);
     const created = vi.fn(() => "blob:x");
     vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: created, revokeObjectURL: vi.fn() }));

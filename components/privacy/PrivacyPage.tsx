@@ -58,7 +58,14 @@ function Grievances() {
           );
         }}
       >
-        <Field label={t("subject")} value={subject} onChange={(e) => setSubject(e.target.value)} required minLength={3} maxLength={120} />
+        <Field
+          label={t("subject")}
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          required
+          minLength={3}
+          maxLength={120}
+        />
         <label className="grid gap-1 text-sm font-medium">
           {t("details")}
           <textarea
@@ -143,7 +150,10 @@ function DeleteAccount() {
       {c && c.allowed && c.blockers.length === 0 && c.signInAgain && (
         <div className="mt-4">
           <Alert tone="info">{t("signInAgain")}</Alert>
-          <Link href="/auth/sign-in?next=/account/privacy" className="mt-2 inline-block font-semibold text-accent underline">
+          <Link
+            href="/auth/sign-in?next=/account/privacy"
+            className="mt-2 inline-block font-semibold text-accent underline"
+          >
             {t("signIn")}
           </Link>
         </div>
@@ -159,7 +169,12 @@ function DeleteAccount() {
           <Field label={t("typeDelete")} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
           {del.isError && <Alert>{del.error instanceof ApiError ? del.error.message : t("errors.delete")}</Alert>}
           <div>
-            <Button type="submit" variant="secondary" className="border-danger text-danger" disabled={typed !== "DELETE" || del.isPending}>
+            <Button
+              type="submit"
+              variant="secondary"
+              className="border-danger text-danger"
+              disabled={typed !== "DELETE" || del.isPending}
+            >
               {t("deleteForever")}
             </Button>
           </div>

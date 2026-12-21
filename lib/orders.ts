@@ -34,7 +34,8 @@ async function noContent(res: { response: Response; error?: unknown }, fallback:
   }
 }
 
-export function useBuyerCancel(orderId: string) {
+/** Pages address an order by number or id (T8.8), so refresh every order entry. */
+export function useBuyerCancel() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, reason }: { id: string; reason: string }) =>

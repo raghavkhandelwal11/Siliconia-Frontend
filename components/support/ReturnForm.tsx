@@ -7,9 +7,9 @@ import { RETURN_REASONS, useRequestReturn, type ReturnReason } from "@/lib/suppo
 import { Alert, Button } from "@/components/ui/Form";
 
 /** Return or replace one delivered item (UI-BUY-06). */
-export function ReturnForm({ orderId, itemId, windowEnds }: { orderId: string; itemId: string; windowEnds?: string }) {
+export function ReturnForm({ itemId, windowEnds }: { itemId: string; windowEnds?: string }) {
   const t = useTranslations("returns");
-  const request = useRequestReturn(orderId);
+  const request = useRequestReturn();
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<"RETURN" | "REPLACE">("RETURN");
   const [reason, setReason] = useState<ReturnReason | "">("");

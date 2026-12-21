@@ -50,7 +50,7 @@ describe("Returns", () => {
     const calls = stubApi([
       { method: "POST", path: "/order-items/i1/returns", status: 201, body: ret({ type: "REPLACE" }) },
     ]);
-    renderWithProviders(<ReturnForm orderId="o1" itemId="i1" />);
+    renderWithProviders(<ReturnForm itemId="i1" />);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Return or replace" }));
     expect(screen.getByRole("button", { name: "Request pickup" })).toBeDisabled();

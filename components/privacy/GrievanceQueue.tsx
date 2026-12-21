@@ -27,7 +27,9 @@ export function GrievanceQueue() {
       {list.isPending && <div className="skeleton h-28" />}
       {list.isError && <Alert>{t("loadError")}</Alert>}
       {list.data && list.data.length === 0 && <p className="text-muted">{t("empty")}</p>}
-      {list.data?.map((g) => <Item key={g.id} g={g} />)}
+      {list.data?.map((g) => (
+        <Item key={g.id} g={g} />
+      ))}
     </div>
   );
 }
@@ -75,7 +77,9 @@ function Item({ g }: { g: Grievance }) {
               className="w-full rounded-xl border border-line bg-surface p-2 text-sm font-normal"
             />
           </label>
-          {answer.isError && <Alert>{answer.error instanceof ApiError ? answer.error.message : t("admin.error")}</Alert>}
+          {answer.isError && (
+            <Alert>{answer.error instanceof ApiError ? answer.error.message : t("admin.error")}</Alert>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={text.trim().length < 10 || answer.isPending}>
               {t("admin.resolve")}

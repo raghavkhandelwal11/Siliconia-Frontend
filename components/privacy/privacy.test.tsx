@@ -22,7 +22,13 @@ const grievance = (extra: Partial<Grievance> = {}): Grievance => ({
   ...extra,
 });
 
-const check = (extra = {}) => ({ blockers: [], signInAgain: false, allowed: true, retainedRecords: "Orders stay.", ...extra });
+const check = (extra = {}) => ({
+  blockers: [],
+  signInAgain: false,
+  allowed: true,
+  retainedRecords: "Orders stay.",
+  ...extra,
+});
 
 beforeEach(() => resetNav("/account/privacy"));
 
@@ -44,7 +50,11 @@ describe("PrivacyPage (T8.7)", () => {
 
   it("lists what blocks deletion instead of offering it", async () => {
     stubApi([
-      { method: "GET", path: "/me/grievances", body: { items: [grievance({ status: "RESOLVED", resolution: "Stopped them." })] } },
+      {
+        method: "GET",
+        path: "/me/grievances",
+        body: { items: [grievance({ status: "RESOLVED", resolution: "Stopped them." })] },
+      },
       { method: "GET", path: "/me/deletion", body: check({ blockers: ["orders still on their way to you"] }) },
     ]);
     renderWithProviders(<PrivacyPage />);
@@ -59,7 +69,10 @@ describe("PrivacyPage (T8.7)", () => {
       { method: "GET", path: "/me/deletion", body: check({ signInAgain: true }) },
     ]);
     const first = renderWithProviders(<PrivacyPage />);
-    expect(await screen.findByRole("link", { name: "Sign in again" })).toHaveAttribute("href", "/auth/sign-in?next=/account/privacy");
+    expect(await screen.findByRole("link", { name: "Sign in again" })).toHaveAttribute(
+      "href",
+      "/auth/sign-in?next=/account/privacy",
+    );
     first.unmount();
 
     const calls = stubApi([
@@ -81,7 +94,11 @@ describe("GrievanceQueue (T8.7)", () => {
   it("resolves a grievance with an answer", async () => {
     const calls = stubApi([
       { method: "GET", path: "/admin/grievances", body: { items: [grievance()] } },
-      { method: "POST", path: "/admin/grievances/g1", body: grievance({ status: "RESOLVED", resolution: "We stopped the texts." }) },
+      {
+        method: "POST",
+        path: "/admin/grievances/g1",
+        body: grievance({ status: "RESOLVED", resolution: "We stopped the texts." }),
+      },
     ]);
     renderWithProviders(<GrievanceQueue />);
     await userEvent.type(await screen.findByLabelText("Answer"), "We stopped the texts.");
