@@ -85,7 +85,7 @@ export function AdminOverviewTiles() {
 
 export function AdminNav() {
   const t = useTranslations("m5.nav");
-  const links = ["users", "orders", "payouts", "settings", "audit", "health"] as const;
+  const links = ["users", "orders", "payouts", "grievances", "settings", "audit", "health"] as const;
   return (
     <nav aria-label={t("label")} className="flex flex-wrap gap-2">
       {links.map((l) => (

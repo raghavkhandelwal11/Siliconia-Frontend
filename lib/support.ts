@@ -57,7 +57,7 @@ async function noContent(res: { response: Response; error?: unknown }, fallback:
   }
 }
 
-export function useRequestReturn(orderId: string) {
+export function useRequestReturn() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (v: { itemId: string; type: "RETURN" | "REPLACE"; reason: ReturnReason; note: string }) =>
@@ -68,7 +68,7 @@ export function useRequestReturn(orderId: string) {
         }),
       ),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["order", orderId] });
+      void qc.invalidateQueries({ queryKey: ["order"] });
       void qc.invalidateQueries({ queryKey: ["returns"] });
     },
   });

@@ -275,6 +275,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download everything stored about this account (DPDP Act, T8.6)
+         * @description One JSON document with the account, addresses, orders, payments, reviews, notifications, sessions, memberships, ledger, profiles and grievances. PAN and bank details are masked; code and token hashes are left out. At most 5 downloads an hour.
+         */
+        get: operations["exportMyData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether this account can be deleted now, and if not, why (T8.7) */
+        get: operations["deletionCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete this account (DPDP Act, T8.7)
+         * @description Erases name, email, number, addresses, cart, wishlist, notifications and bank details, and signs out every device. Orders, invoices, payments and the ledger stay without personal details, as tax law requires. Needs a sign-in within the last 15 minutes, and nothing still on its way (orders, returns, payouts, cash-outs).
+         */
+        post: operations["deleteAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/grievances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** This account's grievances about how its data is handled */
+        get: operations["myGrievances"];
+        put?: never;
+        /** Raise a grievance; acknowledged at once, answered within 30 days (T8.7) */
+        post: operations["raiseGrievance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me/sessions": {
         parameters: {
             query?: never;
@@ -2403,6 +2478,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/grievances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Grievances to answer, the soonest due first */
+        get: operations["adminGrievances"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/grievances/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a grievance in progress, or resolve it with the answer (texted to the person) */
+        post: operations["answerGrievance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/accounts": {
         parameters: {
             query?: never;
@@ -3233,6 +3342,30 @@ export interface components {
                 [key: string]: "up" | "down";
             };
         };
+        Grievance: {
+            /** Format: uuid */
+            id: string;
+            /** @example GR-K7Q2M9XA */
+            number: string;
+            /** Format: uuid */
+            accountId?: string;
+            contact: string;
+            subject: string;
+            body: string;
+            /** @enum {string} */
+            status: "OPEN" | "IN_PROGRESS" | "RESOLVED";
+            resolution?: string;
+            /** Format: date-time */
+            resolvedAt?: string;
+            /** Format: date-time */
+            acknowledgedAt: string;
+            /** Format: date-time */
+            dueAt: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         /** @description RFC 9457 problem details with a stable error code (LLD 4.6) */
         Problem: {
             /** Format: uri */
@@ -3361,7 +3494,7 @@ export interface components {
         Order: {
             /** Format: uuid */
             id: string;
-            /** @example SX-261125-K7Q2M */
+            /** @example SX-K7Q2M9XA */
             number: string;
             /** @enum {string} */
             status: "PENDING_PAYMENT" | "CONFIRMED" | "EXPIRED" | "CLOSED";
@@ -4384,7 +4517,160 @@ export interface operations {
             };
             401: components["responses"]["Error"];
             403: components["responses"]["Error"];
+            /** @description PHONE_NOT_ADDED. The number could not be added; the reason (it already has an account of this type) is sent to the number by text, not shown here (T8.8). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    exportMyData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The data, as a file to save */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        exportedAt: string;
+                        about: string;
+                        data: {
+                            [key: string]: {
+                                [key: string]: unknown;
+                            }[];
+                        };
+                        maskedIdentifiers: {
+                            [key: string]: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    deletionCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What stops deletion, if anything */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        blockers: string[];
+                        /** @description The last sign-in is older than 15 minutes */
+                        signInAgain: boolean;
+                        /** @description False for admin accounts */
+                        allowed: boolean;
+                        retainedRecords: string;
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+        };
+    };
+    deleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Must be DELETE */
+                    confirm: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Deleted and signed out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
             409: components["responses"]["Error"];
+        };
+    };
+    myGrievances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Grievance"][];
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+        };
+    };
+    raiseGrievance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    subject: string;
+                    body: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Recorded and acknowledged */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Grievance"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -5614,6 +5900,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The order number (SX-K7Q2M9XA), or for older links its id */
                 id: string;
             };
             cookie?: never;
@@ -5637,6 +5924,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The order number (SX-K7Q2M9XA), or for older links its id */
                 id: string;
             };
             cookie?: never;
@@ -8194,6 +8482,66 @@ export interface operations {
             403: components["responses"]["Error"];
             404: components["responses"]["Error"];
             409: components["responses"]["Error"];
+        };
+    };
+    adminGrievances: {
+        parameters: {
+            query?: {
+                /** @description Include resolved ones */
+                all?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Grievances */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Grievance"][];
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
+    answerGrievance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    status: "IN_PROGRESS" | "RESOLVED";
+                    resolution?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The grievance */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Grievance"];
+                };
+            };
+            400: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
         };
     };
     adminAccounts: {

@@ -282,7 +282,8 @@
     "signOutDevice": "Sign out",
     "errors": {
       "save": "Could not save. Try again.",
-      "revoke": "Could not sign out that device."
+      "revoke": "Could not sign out that device.",
+      "download": "We could not prepare your data. Try again in a moment."
     },
     "shortcuts": "Shortcuts",
     "links": {
@@ -294,7 +295,13 @@
       "notifications": "Notifications",
       "electrons": "Electrons",
       "membership": "Electra Membership"
-    }
+    },
+    "changePhone": "Change",
+    "yourData": "Your data",
+    "yourDataText": "Download a copy of everything Siliconics stores about this account: profile, addresses, orders, payments, reviews, notifications and more. PAN and bank details are masked.",
+    "download": "Download my data",
+    "downloading": "Preparing…",
+    "privacyLink": "Privacy: grievances and deleting your account"
   },
   "categories": {
     "title": "All categories",
@@ -1457,7 +1464,8 @@
       "payouts": "Payouts",
       "settings": "Settings",
       "audit": "Audit and reports",
-      "health": "Health"
+      "health": "Health",
+      "grievances": "Grievances"
     },
     "users": {
       "title": "Users",
@@ -1783,5 +1791,47 @@
         "url": "https://github.com/raghavkhandelwal11/Siliconia"
       }
     ]
+  },
+  "privacy": {
+    "back": "← Your account",
+    "title": "Privacy",
+    "intro": "Your rights over your data under the Digital Personal Data Protection Act 2023. To see or download your data, or correct your name, email or number, use your account page.",
+    "grievances": "Raise a grievance",
+    "grievancesText": "Unhappy with how we handle your data? Tell us. We acknowledge it at once and answer within 30 days.",
+    "subject": "Subject",
+    "details": "What happened",
+    "send": "Send grievance",
+    "acknowledged": "Received as {number}. We will answer by {due}.",
+    "due": "Answer by {due}",
+    "answer": "Our answer:",
+    "status": {
+      "OPEN": "Received",
+      "IN_PROGRESS": "Being looked at",
+      "RESOLVED": "Answered"
+    },
+    "delete": "Delete my account",
+    "deleteText": "This erases your name, email, number, addresses, cart, wishlist, notifications and bank details, and signs you out on every device. It cannot be undone.",
+    "adminCannot": "Admin accounts are removed by the server operator.",
+    "blocked": "Your account can be deleted once these are finished:",
+    "signInAgain": "For your safety, sign in again before deleting your account.",
+    "signIn": "Sign in again",
+    "typeDelete": "Type DELETE to confirm",
+    "deleteForever": "Delete my account for ever",
+    "errors": {
+      "raise": "We could not send your grievance. Try again.",
+      "delete": "We could not delete your account. Try again."
+    },
+    "admin": {
+      "title": "Grievances",
+      "intro": "Complaints about how personal data is handled. Answer each by its date; the answer is texted to the person.",
+      "showResolved": "Show answered",
+      "loadError": "Could not load grievances.",
+      "empty": "No grievances waiting.",
+      "overdue": "Overdue",
+      "answer": "Answer",
+      "resolve": "Send answer and close",
+      "start": "Mark as being looked at",
+      "error": "Could not save. Try again."
+    }
   }
 }

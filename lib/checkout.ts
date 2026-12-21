@@ -81,6 +81,8 @@ export function usePlaceOrder() {
         }),
       ),
     onSuccess: (order) => {
+      // Pages address orders by number (T8.8); seed both keys.
+      qc.setQueryData(orderKey(order.number), order);
       qc.setQueryData(orderKey(order.id), order);
       void qc.invalidateQueries({ queryKey: cartKey });
     },

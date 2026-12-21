@@ -80,7 +80,7 @@ const quote = (extra: Partial<Quote> = {}): Quote => ({
 
 const order = (extra: Partial<Order> = {}): Order => ({
   id: "o1",
-  number: "SX-261125-K7Q2M",
+  number: "SX-K7Q2M9XA",
   status: "PENDING_PAYMENT",
   payMethod: "ONLINE",
   placedAt: "2026-11-25T10:00:00Z",
@@ -164,7 +164,7 @@ describe("CheckoutPage", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByLabelText(/Cash on delivery/));
     await user.click(await screen.findByRole("button", { name: /Place order · ₹5,598/ }));
-    await waitFor(() => expect(nav.push).toHaveBeenCalledWith("/checkout/result?order=o1"));
+    await waitFor(() => expect(nav.push).toHaveBeenCalledWith("/checkout/result?order=SX-K7Q2M9XA"));
   });
 
   it("asks for a verified phone and explains COD limits", async () => {
@@ -220,7 +220,7 @@ describe("ResultPage", () => {
     renderWithProviders(<ResultPage />);
     expect(await screen.findByText("Confirming your payment")).toBeInTheDocument();
     expect(await screen.findByText("Order confirmed", {}, { timeout: 4000 })).toBeInTheDocument();
-    expect(screen.getByText("SX-261125-K7Q2M")).toBeInTheDocument();
+    expect(screen.getByText("SX-K7Q2M9XA")).toBeInTheDocument();
   });
 
   it("offers a retry after a failed payment", async () => {

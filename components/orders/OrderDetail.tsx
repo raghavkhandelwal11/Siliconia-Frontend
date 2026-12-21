@@ -22,7 +22,7 @@ export function OrderDetail({ id }: { id: string }) {
   const tr = useTranslations("returns");
   const format = useFormatter();
   const order = useOrder(id);
-  const cancel = useBuyerCancel(id);
+  const cancel = useBuyerCancel();
   const reviewed = useMyReviewedItems();
 
   if (order.isPending) return <div className="skeleton h-96" />;
@@ -32,7 +32,7 @@ export function OrderDetail({ id }: { id: string }) {
     return (
       <div className="card p-8 text-center">
         <p className="text-muted">{t("notPlaced")}</p>
-        <Link href={`/checkout/result?order=${o.id}`} className={buttonClass("primary", "mt-4")}>
+        <Link href={`/checkout/result?order=${o.number}`} className={buttonClass("primary", "mt-4")}>
           {t("seePayment")}
         </Link>
       </div>
@@ -118,7 +118,7 @@ export function OrderDetail({ id }: { id: string }) {
                   )}
                 {it.canReturn && (
                   <span className="basis-full">
-                    <ReturnForm orderId={o.id} itemId={it.id} windowEnds={s.returnWindowEndsAt} />
+                    <ReturnForm itemId={it.id} windowEnds={s.returnWindowEndsAt} />
                   </span>
                 )}
               </li>
@@ -158,7 +158,7 @@ export function OrderDetail({ id }: { id: string }) {
 
       <section className="card flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
         <span>{t("helpPrompt")}</span>
-        <Link href={`/account/issues/new?order=${o.id}`} className={buttonClass("secondary", "min-h-9 px-4")}>
+        <Link href={`/account/issues/new?order=${o.number}`} className={buttonClass("secondary", "min-h-9 px-4")}>
           {t("getHelp")}
         </Link>
       </section>
