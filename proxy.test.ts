@@ -42,6 +42,24 @@ describe("proxy", () => {
     expect(res.headers.get("content-security-policy")).toBeNull();
   });
 
+  it("on Netlify uses the address Netlify appended, not what the visitor sent", () => {
+    vi.stubEnv("INTERNAL_API_KEY", "k".repeat(48));
+    const res = proxy(
+      new NextRequest("https://shop.test/api/v1/auth/otp/send", {
+        method: "POST",
+        headers: { "x-nf-request-id": "01ABC", "x-forwarded-for": "6.6.6.6, 7.7.7.7, 49.36.1.2" },
+      }),
+    );
+    expect(forwarded(res, "x-siliconics-client-ip")).toBe("49.36.1.2");
+  });
+
+  it("trusts no X-Forwarded-For outside Netlify", () => {
+    vi.stubEnv("INTERNAL_API_KEY", "k".repeat(48));
+    const res = proxy(new NextRequest("https://shop.test/api/v1/cart", { headers: { "x-forwarded-for": "6.6.6.6" } }));
+    expect(forwarded(res, "x-siliconics-client-ip")).toBeNull();
+    expect(forwarded(res, "x-siliconics-proxy-key")).toBeNull();
+  });
+
   it("never forwards a visitor's own copy of those headers", () => {
     vi.stubEnv("INTERNAL_API_KEY", "");
     const res = proxy(
