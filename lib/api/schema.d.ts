@@ -3361,7 +3361,7 @@ export interface components {
         Order: {
             /** Format: uuid */
             id: string;
-            /** @example SX-261125-K7Q2M */
+            /** @example SX-K7Q2M9XA */
             number: string;
             /** @enum {string} */
             status: "PENDING_PAYMENT" | "CONFIRMED" | "EXPIRED" | "CLOSED";
@@ -4384,7 +4384,15 @@ export interface operations {
             };
             401: components["responses"]["Error"];
             403: components["responses"]["Error"];
-            409: components["responses"]["Error"];
+            /** @description PHONE_NOT_ADDED. The number could not be added; the reason (it already has an account of this type) is sent to the number by text, not shown here (T8.8). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             429: components["responses"]["RateLimited"];
         };
     };
@@ -5614,6 +5622,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The order number (SX-K7Q2M9XA), or for older links its id */
                 id: string;
             };
             cookie?: never;
@@ -5637,6 +5646,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The order number (SX-K7Q2M9XA), or for older links its id */
                 id: string;
             };
             cookie?: never;

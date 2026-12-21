@@ -91,7 +91,7 @@ export function ResultPage() {
         )}
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           {o.status === "CONFIRMED" && (
-            <Link href={`/account/orders/${o.id}`} className={buttonClass("primary")}>
+            <Link href={`/account/orders/${o.number}`} className={buttonClass("primary")}>
               {t("viewOrder")}
             </Link>
           )}

@@ -25,7 +25,7 @@ export function ReturnsPage() {
               <p className="text-sm">
                 <span className="font-mono font-semibold">{r.number}</span>
                 <span className="text-muted"> · {t(`type.${r.type}`)} · </span>
-                <Link href={`/account/orders/${r.orderId}`} className="text-brand">
+                <Link href={`/account/orders/${r.orderNumber}`} className="text-brand">
                   {r.orderNumber}
                 </Link>
               </p>

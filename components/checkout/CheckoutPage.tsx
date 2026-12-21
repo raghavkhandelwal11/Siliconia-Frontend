@@ -76,7 +76,7 @@ export function CheckoutPage() {
       {
         onSuccess: (o) => {
           if (o.status === "PENDING_PAYMENT" && o.payment?.checkoutUrl) browser.go(o.payment.checkoutUrl);
-          else router.push(`/checkout/result?order=${o.id}`);
+          else router.push(`/checkout/result?order=${o.number}`);
         },
         onError: (e) => {
           // The order was not placed: the next attempt is a new request.

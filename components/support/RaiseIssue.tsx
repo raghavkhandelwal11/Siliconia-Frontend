@@ -15,12 +15,14 @@ export function RaiseIssue() {
   const router = useRouter();
   const preset = useSearchParams().get("order") ?? "";
   const [step, setStep] = useState(preset ? 2 : 1);
-  const [orderId, setOrderId] = useState(preset);
+  // The link carries the order number (T8.8) or, from older links, its id.
+  const [orderRef, setOrderId] = useState(preset);
   const [itemId, setItemId] = useState("");
   const [type, setType] = useState<IssueType | "">("");
   const [body, setBody] = useState("");
   const orders = useQuery({ queryKey: ["orders"], queryFn: async () => unwrap(await api.GET("/orders")).items });
-  const order = useOrder(orderId);
+  const order = useOrder(orderRef);
+  const orderId = order.data?.id ?? (orderRef.startsWith("SX-") ? "" : orderRef);
   const raise = useRaiseIssue();
   const placed = (orders.data ?? []).filter((o) => o.status === "CONFIRMED" || o.status === "CLOSED");
 
@@ -47,13 +49,13 @@ export function RaiseIssue() {
           {placed.map((o) => (
             <label
               key={o.id}
-              className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm ${orderId === o.id ? "border-brand bg-brand-soft/50" : "border-line"}`}
+              className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm ${orderId === o.id || orderRef === o.number ? "border-brand bg-brand-soft/50" : "border-line"}`}
             >
               <input
                 type="radio"
                 name="order"
                 className="accent-[var(--color-brand)]"
-                checked={orderId === o.id}
+                checked={orderId === o.id || orderRef === o.number}
                 onChange={() => {
                   setOrderId(o.id);
                   setItemId("");
@@ -129,7 +131,7 @@ export function RaiseIssue() {
           className="card space-y-3 p-4"
           onSubmit={(e) => {
             e.preventDefault();
-            if (type && body.trim()) {
+            if (type && body.trim() && orderId) {
               raise.mutate(
                 { orderId, orderItemId: itemId || undefined, type, body: body.trim() },
                 { onSuccess: (is) => router.push(`/account/issues/${is.id}`) },

@@ -68,7 +68,7 @@ export function useRequestReturn(orderId: string) {
         }),
       ),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["order", orderId] });
+      void qc.invalidateQueries({ queryKey: ["order"] });
       void qc.invalidateQueries({ queryKey: ["returns"] });
     },
   });

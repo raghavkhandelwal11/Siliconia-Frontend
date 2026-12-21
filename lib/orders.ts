@@ -42,7 +42,7 @@ export function useBuyerCancel(orderId: string) {
         await api.POST("/sub-orders/{id}/cancel", { params: { path: { id } }, body: { reason } }),
         "Could not cancel",
       ),
-    onSettled: () => qc.invalidateQueries({ queryKey: ["order", orderId] }),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["order"] }),
   });
 }
 
