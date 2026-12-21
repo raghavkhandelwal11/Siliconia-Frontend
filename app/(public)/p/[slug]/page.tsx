@@ -13,8 +13,9 @@ import { Icon } from "@/components/ui/Icon";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Static parts revalidate every 60 s (ISR); price, stock and actions load live.
-export const revalidate = 60;
+// Rendered per request (each page carries a fresh script nonce, see proxy.ts);
+// the product data itself is cached for 60 s in lib/pdp.ts. Price, stock and
+// actions load live.
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await fetchProduct((await params).slug);
