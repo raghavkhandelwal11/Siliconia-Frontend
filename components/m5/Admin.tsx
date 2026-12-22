@@ -9,6 +9,7 @@ import { useAct, useGet, type Row } from "@/lib/m4";
 import { csvUrl, m5 } from "@/lib/m5";
 import { Alert, Button, Card, Field } from "@/components/ui/Form";
 import { StatusChip, type StatusTone } from "@/components/ui/StatusChip";
+import { FeatureSwitches, isFeature } from "./Features";
 
 const str = (v: unknown) => (v == null ? "" : String(v));
 const num = (v: unknown) => Number(v ?? 0);
@@ -384,12 +385,15 @@ export function AdminSettings() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t("title")}</h1>
+      <FeatureSwitches rows={(config.data ?? []).filter(isFeature)} />
       <Card>
         <h2 className="mb-3 text-lg font-semibold">{t("config")}</h2>
         <div className="space-y-3">
-          {(config.data ?? []).map((r) => (
-            <ConfigRow key={`${str(r.key)}-${num(r.version)}`} row={r} />
-          ))}
+          {(config.data ?? [])
+            .filter((r) => !isFeature(r))
+            .map((r) => (
+              <ConfigRow key={`${str(r.key)}-${num(r.version)}`} row={r} />
+            ))}
         </div>
         <Empty show={config.data?.length === 0} />
       </Card>

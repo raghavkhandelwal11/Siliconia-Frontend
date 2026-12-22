@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { ApiError } from "@/lib/api/client";
 import { useBalance } from "@/lib/m3";
+import { useFeature } from "@/lib/features";
 import { m4, useAct, useGet, type Row, type Social } from "@/lib/m4";
 import { Alert, Button, Card, Field } from "@/components/ui/Form";
 import { StatusChip } from "@/components/ui/StatusChip";
@@ -18,6 +19,7 @@ export function CreatorPortal() {
   const t = useTranslations("m4");
   const format = useFormatter();
   const demoFor = useSearchParams().get("demo");
+  const open = useFeature("creator_applications");
   const app = useGet(["creator"], m4.creator);
   const [form, setForm] = useState<{ niche: string; bio: string; socials: Social[] } | null>(null);
   const [kyc, setKyc] = useState({ pan: "", account: "", ifsc: "" });
@@ -59,7 +61,8 @@ export function CreatorPortal() {
       {a.reason && <Alert>{a.reason}</Alert>}
       {err && <Alert>{errText(err, t("loadError"))}</Alert>}
 
-      {editable && (
+      {editable && !open && <Alert tone="info">{t("applicationsClosed")}</Alert>}
+      {editable && open && (
         <Card className="space-y-3">
           <h2 className="font-semibold">{t("apply")}</h2>
           <p className="text-sm text-muted">{t("criteria", { n: a.minFollowers })}</p>
@@ -295,6 +298,7 @@ export function CreatorPortal() {
 
 export function PromoterPortal() {
   const t = useTranslations("m4");
+  const open = useFeature("promoter_applications");
   const dash = useGet(["promoter"], m4.promoter);
   const [name, setName] = useState("");
   const [type, setType] = useState<"INDIVIDUAL" | "COMPANY">("INDIVIDUAL");
@@ -317,7 +321,10 @@ export function PromoterPortal() {
         <StatusChip tone={approval === "APPROVED" ? "success" : "info"}>{t(`approval.${approval}`)}</StatusChip>
       </div>
       {err && <Alert>{errText(err, t("loadError"))}</Alert>}
-      {(approval === "DRAFT" || approval === "REJECTED") && (
+      {(approval === "DRAFT" || approval === "REJECTED") && !open && (
+        <Alert tone="info">{t("applicationsClosed")}</Alert>
+      )}
+      {(approval === "DRAFT" || approval === "REJECTED") && open && (
         <Card className="space-y-3">
           <h2 className="font-semibold">{t("apply")}</h2>
           <select

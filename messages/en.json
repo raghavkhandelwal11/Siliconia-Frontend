@@ -1443,7 +1443,8 @@
     "poolSize": "Pool (Electrons)",
     "setPool": "Set pool",
     "settled": "settled",
-    "reviewsHeading": "Reviews"
+    "reviewsHeading": "Reviews",
+    "applicationsClosed": "We are not taking new applications right now. Please check back soon."
   },
   "m5": {
     "empty": "Nothing here yet.",
@@ -1534,7 +1535,24 @@
       "docTitle": "Title",
       "body": "Text (Markdown)",
       "publish": "Publish new version",
-      "published": "Published. Accounts will be asked to accept the new version."
+      "published": "Published. Accounts will be asked to accept the new version.",
+      "features": {
+        "title": "Feature switches",
+        "help": "Choose who has each feature. Changes show within a minute. A share always keeps the same accounts, so raising it only adds people.",
+        "percent": "Percent of accounts",
+        "accounts": "Account IDs, one per line",
+        "modes": {
+          "on": "On for everyone",
+          "off": "Off",
+          "percent": "On for a share of accounts",
+          "accounts": "On for listed accounts"
+        },
+        "names": {
+          "recommendations": "Picked for you and Bought together",
+          "creator_applications": "New creator applications",
+          "promoter_applications": "New promoter applications"
+        }
+      }
     },
     "audit": {
       "title": "Audit and reports",
