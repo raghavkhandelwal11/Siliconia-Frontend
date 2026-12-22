@@ -639,6 +639,7 @@
     "showResults": "Show {n, plural, one {# result} other {# results}}",
     "emptyTitle": "Nothing matches yet",
     "emptyBody": "Try fewer filters or a different search. New products arrive every week.",
+    "didYouMean": "Did you mean <link>{q}</link>?",
     "browse": "Browse categories",
     "showing": "Showing {shown} of {total}",
     "loadMore": "Load more",

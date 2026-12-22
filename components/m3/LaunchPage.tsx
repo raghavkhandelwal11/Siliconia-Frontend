@@ -9,6 +9,7 @@ import { useSession } from "@/lib/auth/session";
 import { rupees } from "@/lib/checkout";
 import { hms, joinQueue, useCountdown, useLaunch, useLiveLaunch, useQueue, useReserve } from "@/lib/m3";
 import { Alert, Button, buttonClass } from "@/components/ui/Form";
+import { Photo } from "@/components/ui/Photo";
 
 // /launches/[id]: countdown, live units left, waiting room, reserve and hold (UI-LAU-01..04).
 export function LaunchPage({ id }: { id: string }) {
@@ -43,8 +44,13 @@ export function LaunchPage({ id }: { id: string }) {
     <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
       <section className="card rise overflow-hidden">
         {l.coverUrl && (
-          // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-          <img src={l.coverUrl} alt="" className="aspect-[4/3] w-full bg-bg object-contain" />
+          <Photo
+            priority
+            src={l.coverUrl}
+            alt={l.productName}
+            sizes="(min-width: 1024px) 700px, 92vw"
+            className="aspect-[4/3] w-full bg-bg object-contain"
+          />
         )}
         <div className="p-6">
           <p className="text-sm font-semibold text-brand">{t("badge")}</p>

@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { Suggestion } from "@/lib/search";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
 
 const RECENT_KEY = "sx-recent-searches";
 
@@ -170,8 +171,7 @@ export function SearchBox() {
               className={`flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm ${i === active ? "bg-brand-soft text-brand" : ""}`}
             >
               {o.kind === "product" && o.cover ? (
-                // eslint-disable-next-line @next/next/no-img-element -- small thumbnail already sized by the API
-                <img src={o.cover} alt="" className="size-9 rounded-lg object-cover" />
+                <Photo src={o.cover} alt="" sizes="36px" className="size-9 rounded-lg object-cover" />
               ) : (
                 <span className="inline-flex size-9 items-center justify-center rounded-lg bg-bg text-muted">
                   <Icon

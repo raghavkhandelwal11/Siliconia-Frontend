@@ -1,5 +1,3 @@
-"use client";
-
 import { RoleGuard } from "@/components/auth/RoleGuard";
 import { WishlistPage } from "@/components/cart/WishlistPage";
 

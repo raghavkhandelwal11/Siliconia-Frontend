@@ -8,6 +8,7 @@ import { formatPaise, useSellerProducts } from "@/lib/products";
 import { Alert, buttonClass } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
 import { ProductStatus } from "./ProductStatus";
+import { Photo } from "@/components/ui/Photo";
 
 // UI-SEL-03: the seller's products as cards.
 export function ProductList() {
@@ -74,10 +75,10 @@ export function ProductList() {
               <Link href={`/seller/products/${p.id}`} className="card card-hover group block overflow-hidden">
                 <div className="relative aspect-[4/3] overflow-hidden bg-bg">
                   {p.coverUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- images are already sized by the API
-                    <img
+                    <Photo
                       src={p.coverUrl}
-                      alt=""
+                      alt={p.name}
+                      sizes="(min-width: 1024px) 350px, (min-width: 640px) 46vw, 92vw"
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (

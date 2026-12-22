@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/client";
 import { uploadReviewImage, useWriteReview } from "@/lib/m4";
 import { Alert, Button } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
 
 /** Rate and review a delivered item, with up to 5 photos (UI-BUY-07). */
 export function ReviewForm({ itemId }: { itemId: string }) {
@@ -67,8 +68,7 @@ export function ReviewForm({ itemId }: { itemId: string }) {
       />
       <div className="flex flex-wrap items-center gap-2">
         {photos.map((p) => (
-          // eslint-disable-next-line @next/next/no-img-element -- preview
-          <img key={p.id} src={p.url} alt="" className="size-14 rounded-lg object-cover" />
+          <Photo key={p.id} src={p.url} alt="" sizes="56px" className="size-14 rounded-lg object-cover" />
         ))}
         {photos.length < 5 && (
           <label className="cursor-pointer rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { ProductPage } from "@/lib/pdp";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
 
 // UI-PUB-04 gallery: large photo with a hover zoom and thumbnails.
 export function Gallery({ images, name }: { images: ProductPage["images"]; name: string }) {
@@ -28,10 +29,13 @@ export function Gallery({ images, name }: { images: ProductPage["images"]; name:
         }}
         onMouseLeave={() => setZoom(null)}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- the API serves sized JPEGs */}
-        <img
+        <Photo
           key={img.url}
+          priority
+          originalWidth={img.width}
           src={img.url}
+          // Zooming shows the photo 1.8 times larger, so ask for a sharper one.
+          sizes={zoom ? "1400px" : "(min-width: 1024px) 560px, 92vw"}
           alt={img.alt || t("photo", { n: i + 1, name })}
           className="pop size-full object-cover transition-transform duration-200"
           style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
@@ -68,8 +72,7 @@ export function Gallery({ images, name }: { images: ProductPage["images"]; name:
                 aria-current={j === i ? "true" : undefined}
                 className={`block size-16 overflow-hidden rounded-xl border-2 transition sm:size-20 ${j === i ? "border-brand shadow-card" : "border-transparent opacity-70 hover:opacity-100"}`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail */}
-                <img src={im.url} alt="" className="size-full object-cover" />
+                <Photo src={im.url} alt="" sizes="80px" className="size-full object-cover" />
               </button>
             </li>
           ))}

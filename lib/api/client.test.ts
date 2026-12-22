@@ -40,6 +40,14 @@ describe("API client", () => {
     expect(calls).toHaveLength(2);
   });
 
+  it("does not try to refresh for a guest", async () => {
+    document.cookie = "sx_csrf=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    const calls = stubApi([{ method: "GET", path: "/wishlist", status: 401, body: { code: "AUTH_REQUIRED" } }]);
+    const res = await api.GET("/wishlist");
+    expect(res.response.status).toBe(401);
+    expect(calls).toHaveLength(1);
+  });
+
   it("never refreshes for the sign-in endpoints themselves", async () => {
     const calls = stubApi([
       { method: "POST", path: "/auth/otp/verify", status: 401, body: { code: "AUTH_OTP_INVALID" } },

@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import { setSaved, useSetQty, useWishlist, wishlistKey } from "@/lib/cart";
 import { Alert, Button, buttonClass } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const rupees = (p: number) => inr.format(Math.round(p / 100));
@@ -43,10 +44,7 @@ export function WishlistPage() {
               style={{ "--d": `${i * 40}ms` } as CSSProperties}
             >
               <Link href={`/p/${w.slug}`} className="block size-24 shrink-0 overflow-hidden rounded-xl bg-bg">
-                {w.coverUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-                  <img src={w.coverUrl} alt="" className="size-full object-cover" />
-                )}
+                {w.coverUrl && <Photo src={w.coverUrl} alt={w.name} sizes="96px" className="size-full object-cover" />}
               </Link>
               <div className="min-w-0 flex-1 space-y-1">
                 <Link href={`/p/${w.slug}`} className="line-clamp-2 text-sm font-semibold hover:text-brand">

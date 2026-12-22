@@ -1,5 +1,3 @@
-"use client";
-
 import { RoleGuard } from "@/components/auth/RoleGuard";
 import { IssuesPage } from "@/components/support/IssuesPage";
 

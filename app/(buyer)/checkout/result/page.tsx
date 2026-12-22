@@ -1,5 +1,3 @@
-"use client";
-
 import { Suspense } from "react";
 import { RoleGuard } from "@/components/auth/RoleGuard";
 import { ResultPage } from "@/components/checkout/ResultPage";

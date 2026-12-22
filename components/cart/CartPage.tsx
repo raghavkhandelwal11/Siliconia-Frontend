@@ -7,6 +7,7 @@ import { ApiError } from "@/lib/api/client";
 import { useCart, useSetQty, type CartLine } from "@/lib/cart";
 import { Alert, Button, buttonClass } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const rupees = (p: number) => inr.format(Math.round(p / 100));
@@ -150,10 +151,10 @@ function Line({ line: l, busy, onQty }: { line: CartLine; busy: boolean; onQty: 
         className="block size-20 shrink-0 overflow-hidden rounded-xl bg-bg sm:size-24"
       >
         {l.coverUrl && (
-          // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-          <img
+          <Photo
             src={l.coverUrl}
-            alt=""
+            alt={l.name}
+            sizes="96px"
             className={`size-full object-cover ${l.problem === "UNAVAILABLE" ? "opacity-50 grayscale" : ""}`}
           />
         )}

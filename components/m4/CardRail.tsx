@@ -5,6 +5,7 @@ import { useSession } from "@/lib/auth/session";
 import { rupees } from "@/lib/checkout";
 import { useCards, type Card } from "@/lib/m4";
 import { Stars } from "./Stars";
+import { Photo } from "@/components/ui/Photo";
 
 /** A horizontal row of product cards (recommendations, products of the week). */
 export function CardRail({ title, items, ranked = false }: { title: string; items?: Card[]; ranked?: boolean }) {
@@ -18,8 +19,7 @@ export function CardRail({ title, items, ranked = false }: { title: string; item
             <Link href={`/p/${c.slug}`} className="card block overflow-hidden transition hover:border-brand/40">
               <span className="relative block aspect-square bg-bg">
                 {c.coverUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-                  <img src={c.coverUrl} alt="" className="size-full object-contain" />
+                  <Photo src={c.coverUrl} alt={c.name} sizes="176px" className="size-full object-contain" />
                 )}
                 {ranked && (
                   <span className="absolute left-2 top-2 rounded-full bg-brand-gradient px-2 text-xs font-bold text-white">

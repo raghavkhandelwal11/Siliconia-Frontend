@@ -31,6 +31,7 @@ const result: SearchResult = {
   total: 3,
   page: 1,
   pageSize: 2,
+  nextCursor: "c2",
   facets: {
     categories: [],
     brands: [
@@ -67,6 +68,12 @@ describe("search helpers", () => {
 });
 
 describe("Listing", () => {
+  it("offers a corrected spelling when nothing matches", () => {
+    resetNav("/search", "q=lptop");
+    renderWithProviders(<Listing result={{ ...result, items: [], total: 0, didYouMean: "laptops" }} title="lptop" />);
+    expect(screen.getByRole("link", { name: "laptops" })).toHaveAttribute("href", "/search?q=laptops");
+  });
+
   it("shows cards with badges, and filters write to the URL", async () => {
     resetNav("/c/smartphones", "brand=Nova&spec.ram_gb=6..8");
     renderWithProviders(<Listing result={result} title="Smartphones" fixed={{ category: "smartphones" }} />);
@@ -94,12 +101,16 @@ describe("Listing", () => {
   it("loads the next page with the page's fixed category", async () => {
     resetNav("/c/smartphones", "");
     const calls = stubApi([
-      { method: "GET", path: "/products", body: { ...result, page: 2, items: [card("c", "Zen Pro", 5999900)] } },
+      {
+        method: "GET",
+        path: "/products",
+        body: { ...result, page: 2, nextCursor: undefined, items: [card("c", "Zen Pro", 5999900)] },
+      },
     ]);
     renderWithProviders(<Listing result={result} title="Smartphones" fixed={{ category: "smartphones" }} />);
     await userEvent.setup().click(screen.getByRole("button", { name: "Load more" }));
     expect(await screen.findByRole("link", { name: /Zen Pro/ })).toBeInTheDocument();
-    expect(new URL(calls[0].url).search).toBe("?page=2&category=smartphones");
+    expect(new URL(calls[0].url).search).toBe("?cursor=c2&category=smartphones");
     expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
     expect(screen.getByText("Showing 3 of 3")).toBeInTheDocument();
   });

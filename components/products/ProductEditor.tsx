@@ -22,6 +22,7 @@ import { Icon } from "@/components/ui/Icon";
 import { CategoryTile } from "@/components/catalogue/CategoryIcon";
 import { ProductStatus } from "./ProductStatus";
 import { SpecInput } from "./SpecInput";
+import { Photo } from "@/components/ui/Photo";
 
 const message = (e: unknown, fallback: string) => (e instanceof ApiError ? e.message : fallback);
 
@@ -555,8 +556,12 @@ function Images({ product }: { product: Product }) {
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {images.map((im, i) => (
           <li key={im.uploadId} className="pop group relative overflow-hidden rounded-2xl border border-line bg-bg">
-            {/* eslint-disable-next-line @next/next/no-img-element -- stored images are already sized by the API */}
-            <img src={im.url} alt={im.alt || t("imageN", { n: i + 1 })} className="aspect-square w-full object-cover" />
+            <Photo
+              sizes="200px"
+              src={im.url}
+              alt={im.alt || t("imageN", { n: i + 1 })}
+              className="aspect-square w-full object-cover"
+            />
             {i === 0 && (
               <span className="bg-brand-gradient absolute left-2 top-2 rounded-full px-2 py-0.5 text-xs font-semibold text-white">
                 {t("cover")}

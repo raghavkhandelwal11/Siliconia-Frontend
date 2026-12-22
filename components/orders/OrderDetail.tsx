@@ -15,6 +15,7 @@ import { ReviewForm } from "@/components/m4/ReviewForm";
 import { useMyReviewedItems } from "@/lib/m4";
 import { ReasonForm } from "./ReasonForm";
 import { Timeline } from "./Timeline";
+import { Photo } from "@/components/ui/Photo";
 
 // UI-BUY-05: one order with each seller's part, tracking, history, cancel and invoice.
 export function OrderDetail({ id }: { id: string }) {
@@ -89,8 +90,7 @@ export function OrderDetail({ id }: { id: string }) {
               <li key={it.id} className="flex flex-wrap items-center gap-3 p-3">
                 <span className="block size-14 shrink-0 overflow-hidden rounded-lg bg-bg">
                   {it.coverUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-                    <img src={it.coverUrl} alt="" className="size-full object-cover" />
+                    <Photo src={it.coverUrl} alt={it.name} sizes="56px" className="size-full object-cover" />
                   )}
                 </span>
                 <span className="min-w-0 flex-1 text-sm">
