@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdminLaunches } from "@/components/m3/AdminLaunches";
+import { AdminLaunches } from "@/components/launches/AdminLaunches";
 
 export const metadata: Metadata = { title: "Launches" };
 

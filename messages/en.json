@@ -1297,7 +1297,7 @@
     "dealUnits": "{left} of {n} deal units left",
     "error": "That didn't work."
   },
-  "m4": {
+  "community": {
     "reviewsTabs": "Reviews",
     "tab": {
       "buyers": "Buyer reviews",
@@ -1445,7 +1445,7 @@
     "reviewsHeading": "Reviews",
     "applicationsClosed": "We are not taking new applications right now. Please check back soon."
   },
-  "m5": {
+  "console": {
     "empty": "Nothing here yet.",
     "overview": {
       "ordersToday": "Orders today",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SellerProgrammes } from "@/components/m4/Portals";
+import { SellerProgrammes } from "@/components/programmes/SellerProgrammes";
 
 export const metadata: Metadata = { title: "Creators and promoters" };
 

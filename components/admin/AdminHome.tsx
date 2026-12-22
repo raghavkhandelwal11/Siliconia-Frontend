@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { api, unwrap } from "@/lib/api/client";
 import { Card } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
-import { AdminNav, AdminOverviewTiles } from "@/components/m5/Admin";
+import { AdminNav, AdminOverviewTiles } from "@/components/admin/AdminOverview";
 
 // UI-ADM-01 (first piece): what needs an admin's attention.
 export function AdminHome() {
