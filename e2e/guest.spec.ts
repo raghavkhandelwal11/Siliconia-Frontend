@@ -57,3 +57,20 @@ test("a guest costs no session calls, then signs in and stays signed in", async 
   await renewed;
   expect(await mark()).toBe(false);
 });
+
+// Netlify adds a comment and blank lines to <head>; React must still accept the
+// server's HTML instead of redrawing the page. The saved theme applies too.
+test("page hydrates when the host adds text to the head", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.addInitScript(() => localStorage.setItem("sx-theme", "dark"));
+  await page.route("/", async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace("<head>", "<head>\n\n<!-- added by the host -->\n");
+    await route.fulfill({ response: res, body: body.replace(/(<meta charSet[^>]*>)/, "$1\n\n<!-- host -->\n") });
+  });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.waitForLoadState("networkidle");
+  expect(errors).toEqual([]);
+});

@@ -8,7 +8,7 @@ type Theme = "system" | "light" | "dark";
 const KEY = "sx-theme";
 const ORDER: Theme[] = ["system", "light", "dark"];
 
-/** Inline script for <head>: applies a saved theme before the first paint. */
+/** Inline script at the start of <body>: applies a saved theme before the first paint. */
 export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const EVENT = "sx-theme-change";
