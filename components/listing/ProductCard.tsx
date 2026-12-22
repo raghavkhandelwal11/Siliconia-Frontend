@@ -22,7 +22,7 @@ export function ProductCard({ p, index = 0 }: { p: ProductCardData; index?: numb
           <Photo
             src={p.coverUrl}
             alt={p.name}
-            sizes="(min-width: 1280px) 220px, (min-width: 768px) 30vw, 46vw"
+            sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, 46vw"
             className={`size-full object-cover transition-transform duration-500 group-hover:scale-105 ${p.inStock ? "" : "opacity-60 grayscale"}`}
           />
         ) : (
