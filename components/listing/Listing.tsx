@@ -163,7 +163,7 @@ function Results({ result, fixed }: { result: SearchResult; fixed: Record<string
   const t = useTranslations("listing");
   const params = useSearchParams();
   const [items, setItems] = useState(result.items);
-  const [page, setPage] = useState(result.page);
+  const [next, setNext] = useState(result.nextCursor);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
@@ -172,13 +172,13 @@ function Results({ result, fixed }: { result: SearchResult; fixed: Record<string
     setError(false);
     try {
       const q = new URLSearchParams(params.toString());
-      q.set("page", String(page + 1));
+      if (next) q.set("cursor", next);
       for (const [k, v] of Object.entries(fixed)) q.set(k, v);
       const res = await fetch(new Request(`${apiBaseUrl()}/products?${q}`));
       if (!res.ok) throw new Error(String(res.status));
-      const next = (await res.json()) as SearchResult;
-      setItems((cur) => [...cur, ...next.items]);
-      setPage(next.page);
+      const more = (await res.json()) as SearchResult;
+      setItems((cur) => [...cur, ...more.items]);
+      setNext(more.nextCursor);
     } catch {
       setError(true);
     } finally {
@@ -193,6 +193,21 @@ function Results({ result, fixed }: { result: SearchResult; fixed: Record<string
           <Icon name="search" size={28} />
         </span>
         <h2 className="text-lg font-semibold">{t("emptyTitle")}</h2>
+        {result.didYouMean && (
+          <p className="text-lg">
+            {t.rich("didYouMean", {
+              q: result.didYouMean,
+              link: (text) => (
+                <Link
+                  href={`/search?q=${encodeURIComponent(result.didYouMean!)}`}
+                  className="font-semibold text-brand underline underline-offset-2"
+                >
+                  {text}
+                </Link>
+              ),
+            })}
+          </p>
+        )}
         <p className="max-w-sm text-muted">{t("emptyBody")}</p>
         <Link href="/categories" className={buttonClass("secondary")}>
           {t("browse")}
@@ -224,7 +239,7 @@ function Results({ result, fixed }: { result: SearchResult; fixed: Record<string
           />
         </div>
         {error && <p className="text-danger">{t("loadError")}</p>}
-        {items.length < result.total && page < 100 && (
+        {next && (
           <Button variant="secondary" disabled={loading} onClick={more}>
             {loading ? t("loading") : t("loadMore")}
           </Button>

@@ -89,7 +89,7 @@ export interface paths {
         put?: never;
         /**
          * Rotate the refresh token and issue a new access token
-         * @description Uses the sx_rt cookie. Reusing an old refresh token signs out every device in that session family.
+         * @description Uses the sx_rt cookie. Reusing an old refresh token signs out every device in that session family. Without the cookie the answer is 401 and sets sx_guest, which signing in removes; the web app then skips session calls.
          */
         post: operations["refreshSession"];
         delete?: never;
@@ -707,6 +707,9 @@ export interface paths {
          *     Spec filters apply to a sub-category: `spec.<key>=a,b` for choices, `spec.<key>=true` for yes/no,
          *     `spec.<key>=4..8` for number ranges. Facets for a group ignore that group's own selection.
          *     Cached for 30 seconds.
+         *
+         *     To load more, pass `nextCursor` as `cursor` with the same filters and sort. Pages opened with a
+         *     cursor carry products and the total, with empty facets: the first page already has them.
          */
         get: operations["searchProducts"];
         put?: never;
@@ -3158,6 +3161,10 @@ export interface components {
             };
             /** @description Spec filters this category does not have */
             ignoredFilters?: string[];
+            /** @description Opens the next page; missing on the last one */
+            nextCursor?: string;
+            /** @description A corrected search text that does find products, when this one found none */
+            didYouMean?: string;
         };
         Suggestion: {
             /** @enum {string} */
@@ -5382,6 +5389,9 @@ export interface operations {
                 inStock?: boolean;
                 verified?: boolean;
                 sort?: "relevance" | "price_asc" | "price_desc" | "newest" | "rating" | "popular";
+                /** @description nextCursor of the page before; replaces page */
+                cursor?: string;
+                /** @description Prefer cursor, which is as fast on any page */
                 page?: number;
                 pageSize?: number;
                 /** @description Spec filters sent as spec.<key>=<value> (see description) */
