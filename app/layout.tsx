@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { AppShell } from "@/components/shell/AppShell";
 import { themeScript } from "@/components/shell/ThemeToggle";
+import { indexable, siteUrl } from "@/lib/site";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -16,6 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t("name"), template: `%s · ${t("name")}` },
     description: t("tagline"),
+    metadataBase: new URL(siteUrl()),
+    robots: indexable() ? undefined : { index: false, follow: false },
   };
 }
 
