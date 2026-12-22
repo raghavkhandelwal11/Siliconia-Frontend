@@ -1,6 +1,5 @@
+import type { StatusTone } from "@/lib/ui/tone";
 import { Icon, type IconName } from "./Icon";
-
-export type StatusTone = "success" | "info" | "warning" | "danger" | "neutral";
 
 const toneClass: Record<StatusTone, string> = {
   success: "text-success border-success/35 bg-success/10",
@@ -33,3 +32,5 @@ export function StatusChip({ tone, children, icon }: { tone: StatusTone; childre
     </span>
   );
 }
+
+export type { StatusTone };

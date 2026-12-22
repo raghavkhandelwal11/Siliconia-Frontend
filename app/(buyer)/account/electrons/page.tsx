@@ -1,5 +1,5 @@
 import { RoleGuard } from "@/components/auth/RoleGuard";
-import { ElectronsPage } from "@/components/m3/ElectronsPage";
+import { ElectronsPage } from "@/components/membership/ElectronsPage";
 
 export default function Page() {
   return (

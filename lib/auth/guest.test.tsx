@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { AccountMenu } from "@/components/auth/AccountMenu";
-import { LegalPrompt } from "@/components/m5/Seller";
+import { LegalPrompt } from "@/components/legal/LegalPrompt";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { stubApi } from "@/test/fetch";
 import { renderWithProviders } from "@/test/render";

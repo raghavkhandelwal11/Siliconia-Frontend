@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PromoterPortal } from "@/components/m4/Portals";
+import { PromoterPortal } from "@/components/programmes/PromoterPortal";
 
 export default function Page() {
   return (

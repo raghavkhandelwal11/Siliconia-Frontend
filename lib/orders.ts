@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, unwrap } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import type { StatusTone } from "@/components/ui/StatusChip";
+import type { StatusTone } from "@/lib/ui/tone";
 
 export type SellerOrder = components["schemas"]["SellerOrder"];
 export type SellerOrderDetail = components["schemas"]["SellerOrderDetail"];

@@ -39,7 +39,7 @@ export function CategoryMenu() {
       </summary>
       <div className="menu-panel absolute left-0 z-50 mt-3 w-[min(58rem,calc(100vw-2rem))] rounded-3xl border border-line bg-elevated p-6 shadow-lift">
         {tree.isPending && (
-          <div className="grid grid-cols-3 gap-6" aria-label={t("categories.loading")}>
+          <div role="img" className="grid grid-cols-3 gap-6" aria-label={t("categories.loading")}>
             {Array.from({ length: 6 }, (_, i) => (
               <div key={i} className="space-y-2">
                 <div className="skeleton h-6 w-40" />
@@ -65,7 +65,11 @@ export function CategoryMenu() {
                 <ul className="mt-1.5 space-y-1 pl-10 text-sm">
                   {(c.children ?? []).map((s) => (
                     <li key={s.id}>
-                      <Link href={`/c/${s.slug}`} onClick={close} className="text-muted transition hover:text-brand">
+                      <Link
+                        href={`/c/${s.slug}`}
+                        onClick={close}
+                        className="inline-flex min-h-6 items-center text-muted transition hover:text-brand"
+                      >
                         {s.name}
                       </Link>
                     </li>
@@ -78,7 +82,7 @@ export function CategoryMenu() {
         <Link
           href="/categories"
           onClick={close}
-          className="mt-4 inline-block text-sm font-semibold text-accent underline"
+          className="mt-4 inline-flex min-h-6 items-center text-sm font-semibold text-accent underline"
         >
           {t("categories.viewAll")}
         </Link>

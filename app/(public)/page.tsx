@@ -7,7 +7,7 @@ import { SellBand } from "@/components/home/SellBand";
 import { SourceCode } from "@/components/home/SourceCode";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { ProductRail } from "@/components/listing/ProductRail";
-import { HomeRails } from "@/components/m4/CardRail";
+import { HomeRails } from "@/components/reviews/CardRail";
 import { fetchCategoryTree } from "@/lib/catalogue";
 import { fetchListing } from "@/lib/search";
 

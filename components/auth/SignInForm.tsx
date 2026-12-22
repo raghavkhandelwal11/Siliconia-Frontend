@@ -205,17 +205,14 @@ export function SignInForm({ testMode = false }: { testMode?: boolean }) {
         </>
       )}
 
-      <p className="mt-6 text-center text-sm">
-        {isAdmin ? (
+      {/* Admins come by their own address, /auth/sign-in?role=ADMIN; shoppers are not shown it (T10.7). */}
+      {isAdmin && (
+        <p className="mt-6 text-center text-sm">
           <Link href="/auth/sign-in" className="text-accent underline">
             {t("signIn.notAdmin")}
           </Link>
-        ) : (
-          <Link href="/auth/sign-in?role=ADMIN" className="text-muted underline">
-            {t("signIn.adminLink")}
-          </Link>
-        )}
-      </p>
+        </p>
+      )}
     </Card>
   );
 }

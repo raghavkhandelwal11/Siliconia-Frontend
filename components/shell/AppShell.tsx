@@ -3,7 +3,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { BottomNav } from "./BottomNav";
 import { TestModeBanner } from "./TestModeBanner";
-import { LegalPrompt } from "@/components/m5/Seller";
+import { LegalPrompt } from "@/components/legal/LegalPrompt";
 
 // Global shell on every page (UI-GLB-01 … 11): skip link, TEST MODE banner,
 // header, main content, footer and the phone bottom navigation.

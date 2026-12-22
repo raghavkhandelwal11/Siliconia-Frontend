@@ -4,6 +4,46 @@
  */
 
 export interface paths {
+    "/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Which switched features the caller has
+         * @description Guests see what is on for everyone. Admins change the switches in Settings (config keys features.*).
+         */
+        get: operations["getFeatures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/client-errors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The web app reports an error it hit
+         * @description Always answers 204. The text is cut, the query string is dropped and reports are rate limited.
+         */
+        post: operations["reportClientError"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/healthz": {
         parameters: {
             query?: never;
@@ -4078,6 +4118,63 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Each feature, on or off for the caller */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        features: {
+                            recommendations: boolean;
+                            creator_applications: boolean;
+                            promoter_applications: boolean;
+                        };
+                    };
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    reportClientError: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    message: string;
+                    stack?: string;
+                    path?: string;
+                    digest?: string;
+                    /** @enum {string} */
+                    source?: "browser" | "server";
+                };
+            };
+        };
+        responses: {
+            /** @description Received */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
     getHealthz: {
         parameters: {
             query?: never;

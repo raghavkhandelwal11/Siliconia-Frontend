@@ -7,7 +7,7 @@ import { nav } from "@/test/navigation";
 import { discountPct, formatPaise, toPaise, type ProductEditor as Product } from "@/lib/products";
 import { ProductList } from "./ProductList";
 import { NewProduct } from "./NewProduct";
-import { ProductEditor } from "./ProductEditor";
+import { ProductEditor } from "@/components/products/ProductEditor";
 
 const draft: Product = {
   id: "p1",

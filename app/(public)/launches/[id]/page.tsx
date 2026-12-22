@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LaunchPage } from "@/components/m3/LaunchPage";
+import { LaunchPage } from "@/components/launches/LaunchPage";
 
 export const metadata: Metadata = { title: "Launch deal" };
 

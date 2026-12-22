@@ -61,6 +61,12 @@ describe("SignInForm", () => {
     expect((await send.clone().json()).role).toBe("SELLER");
   });
 
+  it("does not show shoppers the admin sign-in", () => {
+    stubApi([{ method: "GET", path: "/auth/google/status", body: { enabled: false } }]);
+    renderWithProviders(<SignInForm />);
+    expect(screen.queryByRole("link", { name: /admin/i })).toBeNull();
+  });
+
   it("sends admins to the authenticator step", async () => {
     resetNav("/auth/sign-in", "role=ADMIN");
     stubApi([

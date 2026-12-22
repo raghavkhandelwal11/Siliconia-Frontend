@@ -52,7 +52,10 @@ export function Footer({ testMode }: { testMode: boolean }) {
             <ul className="mt-3 space-y-2 text-sm">
               {g.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-muted transition hover:text-brand">
+                  <Link
+                    href={l.href}
+                    className="inline-flex min-h-6 items-center text-muted transition hover:text-brand"
+                  >
                     {l.label}
                   </Link>
                 </li>

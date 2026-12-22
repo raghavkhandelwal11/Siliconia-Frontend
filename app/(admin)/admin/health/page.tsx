@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdminHealth } from "@/components/m5/Admin";
+import { AdminHealth } from "@/components/admin/AdminHealth";
 
 export const metadata: Metadata = { title: "Health" };
 
