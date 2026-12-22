@@ -9,7 +9,8 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+# public/ is only there when it has files; the next stage copies it either way.
+RUN npm run build && mkdir -p public
 
 FROM node:26-alpine AS run
 WORKDIR /app
