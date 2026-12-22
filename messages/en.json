@@ -1834,5 +1834,203 @@
       "start": "Mark as being looked at",
       "error": "Could not save. Try again."
     }
+  },
+  "programmes": {
+    "creators": {
+      "eyebrow": "For Content Creators",
+      "title": "Review electronics. Earn when buyers agree.",
+      "intro": "If you review gadgets on YouTube, Instagram, Telegram or another channel, request demo units from sellers, publish honest reviews and earn Electrons.",
+      "apply": "Apply as a creator",
+      "open": "Open creator studio",
+      "benefitsTitle": "What you get",
+      "benefits": [
+        {
+          "title": "Demo units",
+          "body": "Ask sellers for a demo unit. If they approve, it is shipped to your default address."
+        },
+        {
+          "title": "Your review on the product page",
+          "body": "Buyers see your rating, your words and your video links in the Creator reviews tab."
+        },
+        {
+          "title": "A share of the reward pool",
+          "body": "When a product has a monthly reward pool, it is shared among its creators in Electrons. You can cash them out to your bank at 1 Electron = ₹1."
+        }
+      ],
+      "stepsTitle": "How it works",
+      "steps": [
+        {
+          "title": "Apply",
+          "body": "Sign up as a creator, add your channels and accept the creator terms. You need at least 5,000 followers across them."
+        },
+        {
+          "title": "Get approved",
+          "body": "Our team checks your application. You can see its status in your creator studio."
+        },
+        {
+          "title": "Request and review",
+          "body": "Once a demo unit is delivered, you have 14 days to publish your review."
+        },
+        {
+          "title": "Earn",
+          "body": "Buyers agree or disagree with your review. Verified agrees and an early review increase your share."
+        }
+      ],
+      "rulesTitle": "Good to know",
+      "rules": [
+        "You can review a product only after its demo unit has been delivered to you.",
+        "Only agrees from buyers whose order was delivered count towards rewards.",
+        "Earlier reviews of a product carry more weight than later ones.",
+        "Not every product has a reward pool.",
+        "To cash out you need at least 250 Electrons and a verified PAN and bank account. Cash-outs are sent once a week."
+      ]
+    },
+    "promoters": {
+      "eyebrow": "For Promoters",
+      "title": "Back a startup? Help its products get noticed.",
+      "intro": "If you or your company invested in a brand that sells on Siliconics, you can promote its products here and may earn Electrons when they sell.",
+      "apply": "Apply as a promoter",
+      "open": "Open promoter dashboard",
+      "benefitsTitle": "What you get",
+      "benefits": [
+        {
+          "title": "Your name on the product",
+          "body": "Products you promote show you in the Promoted by tab, so buyers know who backs the brand."
+        },
+        {
+          "title": "Promote what you believe in",
+          "body": "Choose any product from the startups you backed, and stop whenever you like."
+        },
+        {
+          "title": "Electrons for units sold",
+          "body": "Sellers can choose to reward promoters with a set number of Electrons for each unit sold."
+        }
+      ],
+      "stepsTitle": "How it works",
+      "steps": [
+        {
+          "title": "Apply",
+          "body": "Sign up as a promoter, as an individual or a company."
+        },
+        {
+          "title": "Get approved",
+          "body": "Our team checks your application. You can see its status in your promoter dashboard."
+        },
+        {
+          "title": "Add your investment",
+          "body": "Tell us which startup you backed. The seller confirms it."
+        },
+        {
+          "title": "Promote",
+          "body": "Pick the products to promote. Any rewards show up as pending Electrons after delivery."
+        }
+      ],
+      "rulesTitle": "Good to know",
+      "rules": [
+        "You can promote a product only after its seller confirms your investment.",
+        "Rewards are the seller's choice, so not every product has one.",
+        "Rewards become available when the buyer's return window closes. If the item is returned, its reward is cancelled."
+      ]
+    }
+  },
+  "help": {
+    "title": "How can we help?",
+    "intro": "Quick answers to common questions, and how to reach us when you need a person.",
+    "shortcutsLabel": "Quick links",
+    "shortcuts": {
+      "orders": "Track or cancel an order",
+      "returns": "Returns and replacements",
+      "electrons": "Your Electrons",
+      "privacy": "Privacy and your data"
+    },
+    "topics": [
+      {
+        "title": "Orders and delivery",
+        "items": [
+          {
+            "q": "Where is my order?",
+            "a": "Open Your orders and choose the order to see its status and tracking. If you bought from more than one seller, each part ships separately."
+          },
+          {
+            "q": "Can I cancel an order?",
+            "a": "Yes, until it ships. Open the order and cancel it there. If you already paid, we refund you. Once it has shipped, you can return it after delivery."
+          },
+          {
+            "q": "Do you deliver to my PIN code?",
+            "a": "Enter your PIN code on the product page to check delivery. We check it again at checkout."
+          }
+        ]
+      },
+      {
+        "title": "Returns and refunds",
+        "items": [
+          {
+            "q": "How do I return something?",
+            "a": "You have 7 days from delivery. Open the order, choose Return or replace and tell us why. After the seller approves, a courier collects it from your delivery address."
+          },
+          {
+            "q": "Can I get a replacement instead?",
+            "a": "Yes. Choose Replacement when you make the request."
+          },
+          {
+            "q": "What happens to Electrons I spent?",
+            "a": "If an order is cancelled or returned, the Electrons you spent on it are given back."
+          }
+        ]
+      },
+      {
+        "title": "Payments",
+        "items": [
+          {
+            "q": "How can I pay?",
+            "a": "Pay online, with Electrons, or with both. Electra members can also choose cash on delivery on eligible orders up to ₹8,000."
+          },
+          {
+            "q": "My payment is still being confirmed. What should I do?",
+            "a": "Keep the page open: it updates by itself. We hold your items for 10 minutes. If a payment arrives after the order has expired, it is refunded."
+          }
+        ]
+      },
+      {
+        "title": "Electrons and Electra Membership",
+        "items": [
+          {
+            "q": "What are Electrons?",
+            "a": "Reward points: 1 Electron takes ₹1 off an order. You earn them on eligible orders. They become available when the return window closes and last 12 months."
+          },
+          {
+            "q": "What does Electra Membership include?",
+            "a": "For ₹650 a year you get members-only launch deals, 2% back in Electrons on orders from ₹800, and cash on delivery on eligible orders."
+          },
+          {
+            "q": "Can I stop my membership from renewing?",
+            "a": "Yes. Turn off auto-renew on the membership page at any time. Your benefits last until the end date."
+          }
+        ]
+      },
+      {
+        "title": "Your account",
+        "items": [
+          {
+            "q": "How do I sign in?",
+            "a": "Enter your mobile number and the 6-digit code we send you. There is no password to remember."
+          },
+          {
+            "q": "Can I shop and sell with the same number?",
+            "a": "Yes, but each account type is separate. Sign up again with the same number and choose Sell products."
+          },
+          {
+            "q": "How do I download or delete my data?",
+            "a": "You can download your data from your account page and delete your account from the Privacy page."
+          }
+        ]
+      }
+    ],
+    "contact": {
+      "title": "Still need help?",
+      "body": "Sign in and tell us about a problem with an order, and our support team will reply there. For complaints or concerns about your data, contact the grievance officer.",
+      "order": "Get help with an order",
+      "grievance": "Contact the grievance officer"
+    }
   }
 }
