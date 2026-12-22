@@ -34,11 +34,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
-      <head>
-        {/* Applies a saved light/dark choice before paint, so there is no flash. */}
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} flex flex-col antialiased`}>
+        {/* Applies a saved light/dark choice before paint, so there is no flash.
+            Not in <head>: the host may add text there, and React would then
+            fail to match a <head> of ours and redraw the whole page. */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
         <NextIntlClientProvider>
           <Providers>
             <AppShell
