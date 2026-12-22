@@ -279,7 +279,7 @@ function AddToCart({ variantId, max, primary }: { variantId: string; max: number
               {t("viewCart")}
             </Link>
           </span>
-        ) : full ? (
+        ) : full && have > 0 ? (
           <span className="text-muted">{t("maxInCart")}</span>
         ) : have > 0 ? (
           <span className="text-muted">{t("inCart", { n: have })}</span>
