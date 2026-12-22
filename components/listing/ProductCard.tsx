@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import type { ProductCardData } from "@/lib/search";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const rupees = (paise: number) => inr.format(Math.round(paise / 100));
@@ -18,11 +19,10 @@ export function ProductCard({ p, index = 0 }: { p: ProductCardData; index?: numb
     >
       <div className="relative aspect-square overflow-hidden bg-bg">
         {p.coverUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- the API already serves sized JPEGs
-          <img
+          <Photo
             src={p.coverUrl}
-            alt=""
-            loading="lazy"
+            alt={p.name}
+            sizes="(min-width: 1280px) 220px, (min-width: 768px) 30vw, 46vw"
             className={`size-full object-cover transition-transform duration-500 group-hover:scale-105 ${p.inStock ? "" : "opacity-60 grayscale"}`}
           />
         ) : (

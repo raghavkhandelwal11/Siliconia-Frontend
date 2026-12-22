@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { rupees } from "@/lib/checkout";
 import { useLaunches } from "@/lib/m3";
 import { Alert } from "@/components/ui/Form";
+import { Photo } from "@/components/ui/Photo";
 
 // /launches: launch deals, live first.
 export function LaunchList() {
@@ -27,8 +28,12 @@ export function LaunchList() {
               className="card rise block overflow-hidden transition hover:border-brand/40"
             >
               {l.coverUrl && (
-                // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-                <img src={l.coverUrl} alt="" className="aspect-[4/3] w-full bg-bg object-contain" />
+                <Photo
+                  src={l.coverUrl}
+                  alt={l.productName}
+                  sizes="(min-width: 1024px) 350px, (min-width: 640px) 46vw, 92vw"
+                  className="aspect-[4/3] w-full bg-bg object-contain"
+                />
               )}
               <span className="block space-y-1 p-4">
                 <span className="block text-xs font-semibold text-brand">{t(`status.${l.status}`)}</span>

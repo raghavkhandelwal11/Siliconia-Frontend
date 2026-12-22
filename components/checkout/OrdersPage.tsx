@@ -7,6 +7,7 @@ import { api, unwrap } from "@/lib/api/client";
 import { rupees } from "@/lib/checkout";
 import { Alert, buttonClass } from "@/components/ui/Form";
 import { StatusChip } from "@/components/ui/StatusChip";
+import { Photo } from "@/components/ui/Photo";
 
 const TONE: Record<string, "success" | "warning" | "neutral"> = {
   CONFIRMED: "success",
@@ -40,10 +41,7 @@ export function OrdersPage() {
                 className="card rise flex items-center gap-4 p-4 transition hover:border-brand/40"
               >
                 <span className="block size-14 shrink-0 overflow-hidden rounded-lg bg-bg">
-                  {o.coverUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-                    <img src={o.coverUrl} alt="" className="size-full object-cover" />
-                  )}
+                  {o.coverUrl && <Photo src={o.coverUrl} alt="" sizes="56px" className="size-full object-cover" />}
                 </span>
                 <span className="min-w-0 flex-1 text-sm">
                   <span className="block font-mono font-semibold">{o.number}</span>

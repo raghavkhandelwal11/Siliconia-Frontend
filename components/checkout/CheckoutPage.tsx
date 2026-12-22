@@ -20,6 +20,7 @@ import { Alert, Button, buttonClass, Card } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
 import { deliveryDate } from "@/lib/shipping";
 import { AddressForm } from "./AddressForm";
+import { Photo } from "@/components/ui/Photo";
 
 // UI-BUY-02/03: address, pay method, review and place order.
 export function CheckoutPage() {
@@ -220,8 +221,7 @@ export function CheckoutPage() {
                       <li key={l.variantId} className="flex items-center gap-3 p-3">
                         <span className="block size-14 shrink-0 overflow-hidden rounded-lg bg-bg">
                           {l.coverUrl && (
-                            // eslint-disable-next-line @next/next/no-img-element -- sized by the API
-                            <img src={l.coverUrl} alt="" className="size-full object-cover" />
+                            <Photo src={l.coverUrl} alt={l.name} sizes="56px" className="size-full object-cover" />
                           )}
                         </span>
                         <span className="min-w-0 flex-1 text-sm">

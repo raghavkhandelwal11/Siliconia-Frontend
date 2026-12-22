@@ -8,6 +8,7 @@ import { m4, useAct, useCards, useCreatorReviews, usePromoters, useReviews } fro
 import { Alert, Button } from "@/components/ui/Form";
 import { CardRail } from "./CardRail";
 import { Stars } from "./Stars";
+import { Photo } from "@/components/ui/Photo";
 
 // PDP reviews in three tabs (LLD 14.2): Promoted by · Creator reviews · Buyer reviews; plus bought together.
 export function ProductCommunity({ productId }: { productId: string }) {
@@ -105,8 +106,13 @@ function BuyerReviews({ productId }: { productId: string }) {
             {r.photos.length > 0 && (
               <div className="flex gap-2">
                 {r.photos.map((src) => (
-                  // eslint-disable-next-line @next/next/no-img-element -- review photo
-                  <img key={src} src={src} alt={t("photoAlt")} className="size-16 rounded-lg object-cover" />
+                  <Photo
+                    key={src}
+                    src={src}
+                    alt={t("photoAlt")}
+                    sizes="64px"
+                    className="size-16 rounded-lg object-cover"
+                  />
                 ))}
               </div>
             )}
