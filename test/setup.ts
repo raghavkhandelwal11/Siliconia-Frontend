@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 import { nav, resetNav } from "./navigation";
 
 vi.mock("next/navigation", () => ({
@@ -8,6 +8,11 @@ vi.mock("next/navigation", () => ({
   usePathname: () => nav.pathname,
   useSearchParams: () => nav.search,
 }));
+
+// Tests start as a browser that may be signed in; a guest test clears this.
+beforeEach(() => {
+  document.cookie = "sx_csrf=test; path=/";
+});
 
 afterEach(() => {
   cleanup();

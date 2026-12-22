@@ -26,6 +26,7 @@ export function serverHeaders(): Record<string, string> {
 }
 
 const CSRF_COOKIE = "sx_csrf";
+const GUEST_COOKIE = "sx_guest";
 const CSRF_HEADER = "X-CSRF-Token";
 const SAFE = new Set(["GET", "HEAD", "OPTIONS"]);
 
@@ -33,6 +34,16 @@ export function readCookie(name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
   const hit = document.cookie.split("; ").find((c) => c.startsWith(`${name}=`));
   return hit ? decodeURIComponent(hit.slice(name.length + 1)) : undefined;
+}
+
+/**
+ * Whether this browser may be signed in (T9.3). Scripts cannot see the session
+ * cookies, but every session comes with a CSRF cookie, and the server sets
+ * sx_guest when it finds no session (signing in removes it). For a known guest,
+ * asking who we are or refreshing can only answer "nobody", so we do not ask.
+ */
+export function maySignedIn(): boolean {
+  return readCookie(CSRF_COOKIE) !== undefined && readCookie(GUEST_COOKIE) === undefined;
 }
 
 // Double-submit CSRF (LLD 4.2): copy the sx_csrf cookie into a header on every
@@ -67,7 +78,7 @@ export function refreshSession(): Promise<boolean> {
 export async function apiFetch(request: Request): Promise<Response> {
   const retry = request.clone();
   const res = await globalThis.fetch(withCsrf(request));
-  if (res.status !== 401 || new URL(request.url).pathname.includes("/auth/")) return res;
+  if (res.status !== 401 || !maySignedIn() || new URL(request.url).pathname.includes("/auth/")) return res;
   if (!(await refreshSession())) return res;
   return globalThis.fetch(withCsrf(retry));
 }

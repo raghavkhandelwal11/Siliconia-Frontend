@@ -54,7 +54,7 @@ export function SellerPayouts() {
 export function LegalPrompt() {
   const t = useTranslations("m5.legal");
   const session = useSession();
-  const signedIn = !!session.data;
+  const signedIn = session.data?.state === "signed-in";
   const pending = useGet<LegalDoc[]>(["legal-pending"], m5.pendingLegal, signedIn);
   const accept = useAct((ids: string[]) => m5.acceptLegal(ids), [["legal-pending"]]);
   const docs = pending.data ?? [];

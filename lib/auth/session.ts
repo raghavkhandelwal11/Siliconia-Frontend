@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, ApiError, unwrap, type Account, type Role } from "@/lib/api/client";
+import { api, ApiError, maySignedIn, unwrap, type Account, type Role } from "@/lib/api/client";
 
 export type Session =
   | { state: "anonymous" }
@@ -11,6 +11,7 @@ export type Session =
 export const sessionKey = ["session"] as const;
 
 async function loadSession(): Promise<Session> {
+  if (!maySignedIn()) return { state: "anonymous" }; // guests cost no requests (T9.3)
   const res = await api.GET("/me");
   if (res.response.status === 401) return { state: "anonymous" };
   try {
