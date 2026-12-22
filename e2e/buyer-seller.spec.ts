@@ -31,9 +31,9 @@ test.describe.serial("buyer and seller", () => {
     await page.getByRole("button", { name: /^Pay ₹/ }).click();
     await expect(page.getByText("Order confirmed")).toBeVisible({ timeout: 30_000 });
     orderNumber = (await page
-      .getByText(/SX-\d{6}-[A-Z0-9]+/)
+      .getByText(/SX-[A-Z0-9]{8}/)
       .first()
-      .textContent())!.match(/SX-\d{6}-[A-Z0-9]+/)![0];
+      .textContent())!.match(/SX-[A-Z0-9]{8}/)![0];
 
     await page.getByRole("link", { name: "View order details" }).click();
     await expect(page.getByText(`Order ${orderNumber}`)).toBeVisible();
