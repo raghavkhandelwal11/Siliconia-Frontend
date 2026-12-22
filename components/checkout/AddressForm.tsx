@@ -156,7 +156,7 @@ export function AddressForm({
       <label className="flex items-center gap-2 self-end pb-3 text-sm">
         <input
           type="checkbox"
-          className="size-4 accent-[var(--color-brand)]"
+          className="size-6 accent-[var(--color-brand)]"
           checked={v.isDefault ?? false}
           onChange={(e) => setV({ ...v, isDefault: e.target.checked })}
         />

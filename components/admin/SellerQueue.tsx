@@ -38,7 +38,7 @@ export function SellerQueue() {
         ))}
       </div>
       {list.isPending && (
-        <div className="card space-y-3 p-4" aria-label={t("loading")}>
+        <div role="img" className="card space-y-3 p-4" aria-label={t("loading")}>
           {[0, 1, 2].map((i) => (
             <div key={i} className="skeleton h-8" />
           ))}

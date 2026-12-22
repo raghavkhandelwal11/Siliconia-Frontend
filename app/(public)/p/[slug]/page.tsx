@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.name,
     description: p.description.slice(0, 160),
+    alternates: { canonical: `/p/${p.slug}` },
     openGraph: {
       title: p.name,
       description: p.description.slice(0, 160),
@@ -65,14 +66,14 @@ export default async function Page({ params }: Props) {
         <ol className="flex flex-wrap items-center gap-1">
           {p.category.parentSlug && (
             <li>
-              <Link href={`/c/${p.category.parentSlug}`} className="hover:text-brand">
+              <Link href={`/c/${p.category.parentSlug}`} className="inline-flex min-h-6 items-center hover:text-brand">
                 {p.category.parentName}
               </Link>
               <span aria-hidden="true"> / </span>
             </li>
           )}
           <li>
-            <Link href={`/c/${p.category.slug}`} className="hover:text-brand">
+            <Link href={`/c/${p.category.slug}`} className="inline-flex min-h-6 items-center hover:text-brand">
               {p.category.name}
             </Link>
           </li>
@@ -86,7 +87,10 @@ export default async function Page({ params }: Props) {
         <div className="rise space-y-5" style={{ animationDelay: "80ms" }}>
           <div>
             <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-brand">
-              <Link href={`/search?brand=${encodeURIComponent(p.brand)}`} className="hover:underline">
+              <Link
+                href={`/search?brand=${encodeURIComponent(p.brand)}`}
+                className="inline-flex min-h-6 items-center hover:underline"
+              >
                 {p.brand}
               </Link>
               {p.isLocal && (

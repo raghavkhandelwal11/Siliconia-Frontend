@@ -104,7 +104,7 @@ export function Listing({
           <li>
             <button
               type="button"
-              className="text-sm font-semibold text-muted underline-offset-2 hover:text-ink hover:underline"
+              className="min-h-6 text-sm font-semibold text-muted underline-offset-2 hover:text-ink hover:underline"
               onClick={() => set(Object.fromEntries(active.flatMap((a) => Object.keys(a.clear)).map((k) => [k, null])))}
             >
               {t("clearAll")}
@@ -254,7 +254,7 @@ function Results({ result, fixed }: { result: SearchResult; fixed: Record<string
 function Section({ title, children, open = true }: { title: string; children: React.ReactNode; open?: boolean }) {
   return (
     <details open={open} className="group border-b border-line py-3 last:border-0">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold">
+      <summary className="flex min-h-6 cursor-pointer list-none items-center justify-between text-sm font-semibold">
         {title}
         <Icon name="chevron" size={16} className="rotate-90 text-muted transition-transform group-open:-rotate-90" />
       </summary>
@@ -276,7 +276,7 @@ function Check({
 }) {
   return (
     <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1 text-sm transition hover:bg-bg">
-      <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={checked} onChange={onChange} />
+      <input type="checkbox" className="size-6 accent-[var(--color-brand)]" checked={checked} onChange={onChange} />
       <span className="flex-1">{label}</span>
       {count !== undefined && <span className="text-xs text-muted">{count}</span>}
     </label>

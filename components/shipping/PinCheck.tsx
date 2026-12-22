@@ -57,7 +57,7 @@ export function PinCheck() {
         <button
           type="submit"
           disabled={state === "busy"}
-          className="shrink-0 text-sm font-semibold text-brand disabled:opacity-50"
+          className="min-h-6 shrink-0 text-sm font-semibold text-brand disabled:opacity-50"
         >
           {t("check")}
         </button>

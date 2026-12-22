@@ -105,7 +105,7 @@ export function MembershipPage() {
                 type="checkbox"
                 checked={renew}
                 onChange={(e) => setRenew(e.target.checked)}
-                className="size-4 accent-[var(--color-brand)]"
+                className="size-6 accent-[var(--color-brand)]"
               />
               {t("autoRenewChoice")}
             </label>

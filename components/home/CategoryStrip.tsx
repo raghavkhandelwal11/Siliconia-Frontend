@@ -14,7 +14,10 @@ export function CategoryStrip({ categories }: { categories: CategoryNode[] | nul
         <h2 id="shop-by-category" className="text-2xl font-bold sm:text-3xl">
           {t("title")}
         </h2>
-        <Link href="/categories" className="group inline-flex items-center gap-1 text-sm font-semibold text-brand">
+        <Link
+          href="/categories"
+          className="group inline-flex min-h-6 items-center gap-1 text-sm font-semibold text-brand"
+        >
           {t("all")}
           <Icon name="arrow" size={16} className="transition-transform group-hover:translate-x-1" />
         </Link>

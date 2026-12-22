@@ -26,7 +26,10 @@ export function ProductRail({
           <h2 className="text-2xl font-bold">{title}</h2>
         </div>
         {href && (
-          <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand">
+          <Link
+            href={href}
+            className="group inline-flex min-h-6 shrink-0 items-center gap-1 text-sm font-semibold text-brand"
+          >
             {t("seeAll")}
             <Icon name="arrow" size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>

@@ -17,7 +17,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await fetchCategory((await params).slug);
-  return { title: c && c !== "not-found" ? c.name : (await getTranslations("categories"))("title") };
+  return {
+    alternates: { canonical: `/c/${(await params).slug}` },
+    title: c && c !== "not-found" ? c.name : (await getTranslations("categories"))("title"),
+  };
 }
 
 // /c/[slug]: a category header, its sub-categories, then the listing (UI-PUB-03).
@@ -40,14 +43,14 @@ export default async function Page({ params, searchParams }: Props) {
       <nav aria-label={t("breadcrumb")} className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link href="/categories" className="hover:text-brand">
+            <Link href="/categories" className="inline-flex min-h-6 items-center hover:text-brand">
               {t("title")}
             </Link>
           </li>
           {category.parent && (
             <li>
               <span aria-hidden="true"> / </span>
-              <Link href={`/c/${category.parent.slug}`} className="hover:text-brand">
+              <Link href={`/c/${category.parent.slug}`} className="inline-flex min-h-6 items-center hover:text-brand">
                 {category.parent.name}
               </Link>
             </li>
