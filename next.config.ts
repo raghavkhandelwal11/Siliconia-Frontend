@@ -18,13 +18,45 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
 
+// Public pages are the same for every visitor (sign-in, prices, stock and
+// countdowns load in the browser), so Netlify may keep a copy (P4). A copy
+// older than `fresh` seconds is still served while a new one is made, for up
+// to `stale` seconds. netlify/edge-functions/fresh-nonce.ts gives each visitor
+// a script nonce of their own: keep these paths and the ones in netlify.toml
+// the same. Other hosts ignore this header.
+const DAY = 86_400;
+const cachedPages: [source: string, fresh: number, stale: number][] = [
+  ["/", 60, DAY],
+  ["/categories", 300, DAY],
+  ["/launches", 300, DAY],
+  ["/help", 300, DAY],
+  ["/journey", 300, DAY],
+  ["/for-creators", 300, DAY],
+  ["/for-promoters", 300, DAY],
+  // A new listing's address may have been "not found" a moment ago, and
+  // listings show prices, so these copies are short-lived.
+  ["/c/:slug", 30, 300],
+  ["/p/:slug", 30, 300],
+];
+
 const nextConfig: NextConfig = {
   // The Docker image runs the standalone server; Netlify (NETLIFY=true while
   // building) uses its own Next.js runtime instead.
   output: process.env.NETLIFY ? undefined : "standalone",
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...cachedPages.map(([source, fresh, stale]) => ({
+        source,
+        headers: [
+          {
+            key: "Netlify-CDN-Cache-Control",
+            value: `public, durable, max-age=${fresh}, stale-while-revalidate=${stale}`,
+          },
+        ],
+      })),
+    ];
   },
   async rewrites() {
     return [

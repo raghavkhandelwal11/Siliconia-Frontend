@@ -13,3 +13,41 @@
   # TEMPORARY for the client demo: hides only the TEST MODE banner. Sign-in
   # still links to the test inbox. Remove this line after the demo.
   NEXT_PUBLIC_HIDE_TEST_BANNER = "true"
+
+# Public pages come from Netlify's cache; this gives each visitor a script
+# nonce of their own. Keep the paths the same as cachedPages in next.config.ts.
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/categories"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/launches"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/help"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/journey"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/for-creators"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/for-promoters"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/c/*"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/p/*"
