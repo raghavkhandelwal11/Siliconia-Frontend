@@ -15,7 +15,13 @@ set_env INTERNAL_API_KEY "$key"
 # would throttle the tests themselves. Sign-in code limits stay as they are.
 set_env RATELIMIT_GUEST_PER_MINUTE "${GUEST_LIMIT:-100000}"
 set_env SIM_SHIP_SPEED 5s
-(cd backend && make up && make demo && make admin PHONE=9999900002 NAME="E2E Admin")
+(cd backend && make up && make demo)
+# A new admin needs the one-time setup code to add an authenticator (T7.4);
+# the admin journey reads it from E2E_ADMIN_SETUP_CODE.
+admin=$(cd backend && make admin PHONE=9999900002 NAME="E2E Admin")
+code=$(sed -n 's/^one-time setup code: \([^ ]*\).*/\1/p' <<<"$admin")
+[ -n "$code" ] || { echo "no setup code in the output of make admin" >&2; exit 1; }
+[ -z "${GITHUB_ENV:-}" ] || echo "E2E_ADMIN_SETUP_CODE=$code" >> "$GITHUB_ENV"
 until curl -sf http://localhost:8080/api/v1/readyz >/dev/null; do sleep 3; done
 
 npm ci
