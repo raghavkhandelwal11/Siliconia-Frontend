@@ -72,7 +72,7 @@ export function Results({ result, fixed }: { result: SearchResult; fixed: Record
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
         {items.map((p, i) => (
           <li key={p.id}>
-            <ProductCard p={p} index={i % result.pageSize} />
+            <ProductCard p={p} index={i % result.pageSize} priority={i < 4} />
           </li>
         ))}
         {loading &&
