@@ -9,7 +9,16 @@ const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR",
 const rupees = (paise: number) => inr.format(Math.round(paise / 100));
 
 // A product in a grid (UI-PUB-03): photo, badges, name, price against MRP, rating.
-export function ProductCard({ p, index = 0 }: { p: ProductCardData; index?: number }) {
+// `priority` is for cards on screen at first: their photos load straight away.
+export function ProductCard({
+  p,
+  index = 0,
+  priority = false,
+}: {
+  p: ProductCardData;
+  index?: number;
+  priority?: boolean;
+}) {
   const t = useTranslations("listing.card");
   return (
     <Link
@@ -22,7 +31,10 @@ export function ProductCard({ p, index = 0 }: { p: ProductCardData; index?: numb
           <Photo
             src={p.coverUrl}
             alt={p.name}
-            sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, 46vw"
+            // Phone cards are 46vw wide. Saying 37vw makes 3x screens take the 480 px
+            // copy, which looks the same there, instead of the 960 px one.
+            sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, 37vw"
+            priority={priority}
             className={`size-full object-cover transition-transform duration-500 group-hover:scale-105 ${p.inStock ? "" : "opacity-60 grayscale"}`}
           />
         ) : (
