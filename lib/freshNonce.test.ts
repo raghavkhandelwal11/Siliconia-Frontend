@@ -58,9 +58,8 @@ describe("cached pages", () => {
   it("are the same pages in next.config.ts and netlify.toml, or scripts would be refused", () => {
     const config = readFileSync("next.config.ts", "utf8").split("cachedPages: [")[1].split("\n];")[0];
     const cached = [...config.matchAll(/^ {2}\["([^"]+)"/gm)].map((m) => m[1].replace(":slug", "*"));
-    const edge = JSON.parse(
-      /function = "fresh-nonce"\s+path = (\[[^\]]+\])/.exec(readFileSync("netlify.toml", "utf8"))![1],
-    );
+    const toml = readFileSync("netlify.toml", "utf8");
+    const edge = [...toml.matchAll(/function = "fresh-nonce"\n {2}path = "([^"]+)"/g)].map((m) => m[1]);
     expect(cached.length).toBeGreaterThan(5);
     expect(edge.toSorted()).toEqual(cached.toSorted());
   });

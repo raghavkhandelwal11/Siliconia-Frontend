@@ -18,4 +18,36 @@
 # nonce of their own. Keep the paths the same as cachedPages in next.config.ts.
 [[edge_functions]]
   function = "fresh-nonce"
-  path = ["/", "/categories", "/launches", "/help", "/journey", "/for-creators", "/for-promoters", "/c/*", "/p/*"]
+  path = "/"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/categories"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/launches"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/help"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/journey"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/for-creators"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/for-promoters"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/c/*"
+
+[[edge_functions]]
+  function = "fresh-nonce"
+  path = "/p/*"
